@@ -1,0 +1,33 @@
+package Parent;
+import Manager.Swiat;
+import java.awt.Color;
+import java.util.Random;
+
+public abstract class Zwierze extends Organizm{
+    public Zwierze(int sila, int inicjatywa, String znak, int x, int y, Color color, Swiat swiat)
+    {
+        super(sila, inicjatywa, znak, x, y, color, swiat);
+    }
+
+    @Override
+    public void akcja()
+    {
+        Random rand = new Random();
+        int x = rand.nextInt(3)-1;
+        int y = rand.nextInt(3)-1;
+        if(getX() + x >0 && getX() + x < this.swiat.winManager.getCols())
+            setX(getX() + x);
+        if(getY() + y >0 && getY() + y < this.swiat.winManager.getRows())
+            setY(getY() + y);
+    }
+
+    @Override
+    public void kolizja(Organizm inny)
+    {
+        if(this.getZnak().equals(inny.getZnak()))
+        {
+            swiat.dodajOrganizm(this);
+            akcja();
+        }
+    }
+}

@@ -7,15 +7,16 @@ public abstract class Organizm
 {
     private int sila, inicjatywa, wiek;
     private int x, y;
-    private Swiat swiat;
+    protected Swiat swiat;
     private Color color;
     private String znak;
 
-    Organizm(int sila, int inicjatywa, int x, int y, Color color, Swiat swiat)
+    protected Organizm(int sila, int inicjatywa, String znak,int x, int y, Color color, Swiat swiat)
     {
         wiek = 0;
         this.sila = sila;
         this.inicjatywa = inicjatywa;
+        this.znak = znak;
         this.x = x;
         this.y = y;
         this.color = color;
@@ -44,7 +45,7 @@ public abstract class Organizm
     }
     public int getX()
     {
-        return y;
+        return x;
     }
     public int getY()
     {

@@ -9,7 +9,7 @@ import java.util.List;
 public class Swiat
 {
     private List<Organizm> organizmy;
-    private WinManager winManager;
+    public WinManager winManager;
 
     public Swiat(int rows, int cols)
     {
@@ -36,5 +36,10 @@ public class Swiat
                 return o;
         }
         return null;
+    }
+
+    public void dodajOrganizm(Organizm o)
+    {
+        organizmy.add(o);
     }
 }
