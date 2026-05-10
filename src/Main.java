@@ -1,9 +1,9 @@
-import Manager.WinManager;
+import Manager.Swiat;
 
 public class Main {
 
     public static void main(String[] args)
     {
-        WinManager winM = new WinManager(50,50);
+        Swiat swiat = new Swiat(50,50);
     }
 }

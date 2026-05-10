@@ -1,0 +1,69 @@
+package Parent;
+import Manager.Swiat;
+
+import java.awt.*;
+
+public abstract class Organizm
+{
+    private int sila, inicjatywa, wiek;
+    private int x, y;
+    private Swiat swiat;
+    private Color color;
+    private String znak;
+
+    Organizm(int sila, int inicjatywa, int x, int y, Color color, Swiat swiat)
+    {
+        wiek = 0;
+        this.sila = sila;
+        this.inicjatywa = inicjatywa;
+        this.x = x;
+        this.y = y;
+        this.color = color;
+        this.swiat = swiat;
+    }
+
+    public abstract void akcja();
+    public abstract void kolizja(Organizm inny);
+
+    public boolean rysuj(int x, int y)
+    {
+        return this.x== x && this.y == y;
+    }
+
+    public int getSila()
+    {
+        return sila;
+    }
+    public int getInicjatywa()
+    {
+        return inicjatywa;
+    }
+    public int getWiek()
+    {
+        return wiek;
+    }
+    public int getX()
+    {
+        return y;
+    }
+    public int getY()
+    {
+        return y;
+    }
+    public String getZnak(){return znak;}
+    public Color getColor(){return color;}
+
+    public void setX(int x)
+    {
+        this.x = x;
+    }
+    public void setY(int y)
+    {
+        this.y= y;
+    }
+    public void zwiekszWiek()
+    {
+        wiek++;
+    }
+
+}

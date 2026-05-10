@@ -1,21 +1,26 @@
 package Manager;
+import Parent.Organizm;
+
 import javax.swing.*;
 import java.awt.*;
 
 public class WinManager{
-    JFrame frame;
-    JPanel plansza, buttonPanel, logPanel;
-    JTextArea logArea;
-    JScrollPane scrollArea;
-    int rows, cols;
-    public WinManager(int rows, int cols)
+    private JFrame frame;
+    private JPanel plansza, buttonPanel, logPanel;
+    private JTextArea logArea;
+    private JScrollPane scrollArea;
+    private int rows, cols;
+    private Swiat swiat;
+
+    public WinManager(int rows, int cols, Swiat swiat)
     {
         this.rows = rows;
         this.cols = cols;
-        InitWindow();
+        this.swiat = swiat;
+        TworzOkno();
     }
 
-    private void InitWindow()
+    private void TworzOkno()
     {
         //Stworzenie okna
         frame = new JFrame("Wirtualny Świat");
@@ -57,5 +62,24 @@ public class WinManager{
 
         frame.pack();
         frame.setVisible(true);
+
+        odswierzPanel();
+    }
+
+    public void odswierzPanel()
+    {
+        plansza.removeAll();
+        for (int i = 0; i < rows; i++) {
+            for(int j = 0; j < cols; j++)
+            {
+                JLabel komorka = new JLabel();
+                Organizm o = swiat.organizmNaPolu(i,j);
+                komorka.setBorder(BorderFactory.createLineBorder(o.getColor()));
+                komorka.setText(o.getZnak());
+                plansza.add(komorka);
+            }
+        }
+        plansza.revalidate();
+        plansza.repaint();
     }
 }
