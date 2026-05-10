@@ -6,15 +6,49 @@ public class Main {
 
     public static void main(String[] args)
     {
-        JFrame frame = new JFrame("Wirtualny Świat");
+        JFrame frame;
+        JPanel plansza, buttonPanel, logPanel;
+        JTextArea logArea;
+        JScrollPane scrollArea;
+        int rows = 50, cols = 50;
+
+        //Stworzenie okna
+        frame = new JFrame("Wirtualny Świat");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setLayout(new BorderLayout());
 
+        // O autorze
         JLabel authorLabel = new JLabel("Hubert Witkowski 207985", SwingConstants.CENTER);
         frame.add(authorLabel, BorderLayout.NORTH);
 
-//        JPanel panel = new JPanel(new GridLayout(400,400));
-//        frame.add(panel, BorderLayout.CENTER);
+        // dodanie planszy
+        plansza = new JPanel(new GridLayout(rows,cols));
+        for (int i = 0; i < rows * cols; i++) {
+            JPanel tempZw = new JPanel();
+            tempZw.setBorder(BorderFactory.createLineBorder(Color.BLACK));
+            plansza.add(tempZw);
+        }
+        frame.add(plansza, BorderLayout.CENTER);
+
+        //panel z przyciskami
+        buttonPanel = new JPanel(new GridLayout(3,1));
+        JButton nextTurnButton = new JButton("Nastepna tura");
+        JButton saveButton = new JButton("Zapisz świat");
+        JButton loadButton = new JButton("Wczytaj świat");
+
+        buttonPanel.add(nextTurnButton);
+        buttonPanel.add(saveButton);
+        buttonPanel.add(loadButton);
+        frame.add(buttonPanel, BorderLayout.SOUTH);
+
+        //panel ze zdarzeniami
+        logPanel = new JPanel(new BorderLayout());
+        logArea = new JTextArea(20,20);
+        logArea.setEditable(false);
+        scrollArea = new JScrollPane(logArea);
+        logPanel.add(new JLabel("           Dziennik zdarzeń"), BorderLayout.NORTH);
+        logPanel.add(scrollArea, BorderLayout.CENTER);
+        frame.add(logPanel, BorderLayout.EAST);
 
         frame.pack();
         frame.setVisible(true);
