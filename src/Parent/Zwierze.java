@@ -24,7 +24,9 @@ public abstract class Zwierze extends Organizm{
     @Override
     public void kolizja(Organizm inny)
     {
-        if(this.getZnak().equals(inny.getZnak()))
+        if(this == inny) return;
+
+        if(inny.getZnak().equals(this.getZnak()))
         {
             swiat.dodajOrganizm(this);
             akcja();

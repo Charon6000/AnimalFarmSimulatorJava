@@ -74,8 +74,13 @@ public class WinManager{
             {
                 JLabel komorka = new JLabel();
                 Organizm o = swiat.organizmNaPolu(i,j);
-                komorka.setBorder(BorderFactory.createLineBorder(o.getColor()));
-                komorka.setText(o.getZnak());
+
+                if(o != null)
+                {
+                    komorka.setBackground(o.getColor());
+                    komorka.setText(o.getZnak());
+                }
+
                 plansza.add(komorka);
             }
         }
