@@ -32,7 +32,7 @@ public abstract class Roslina extends Organizm{
     public void kolizja(Organizm inny){
         if(this == inny || !inny.getAlive()) return;
 
-        if(inny.getSila() > getSila())
+        if(inny.getSila() >= getSila())
             setAlive(false);
         else
             inny.setAlive(false);

@@ -44,6 +44,7 @@ public class Lis extends Zwierze {
         }
         zwiekszWiek();
     }
+
     @Override
     public Lis Klon() {
         return new Lis(getX(), getY(), swiat);

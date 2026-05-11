@@ -1,6 +1,7 @@
 package Zwierzeta;
 
 import Manager.Swiat;
+import Parent.Organizm;
 import Parent.Zwierze;
 
 import java.awt.*;
@@ -25,6 +26,18 @@ public class Zolw extends Zwierze {
     @Override
     public Zolw Klon() {
         return new Zolw(getX(), getY(), swiat);
+    }
+
+    @Override
+    public void kolizja(Organizm inny)
+    {
+        if(inny instanceof Zwierze && inny.getSila() < 5)
+        {
+            ((Zwierze) inny).WrocNaPoprzedniaPozycje();
+            return;
+        }
+        super.kolizja(inny);
+
     }
 
 }

@@ -4,6 +4,8 @@ import java.awt.Color;
 import java.util.Random;
 
 public abstract class Zwierze extends Organizm{
+    protected int poprzedniX, poprzedniY;
+
     public Zwierze(int sila, int inicjatywa, String znak, int x, int y, Color color, Swiat swiat)
     {
         super(sila, inicjatywa, znak, x, y, color, swiat);
@@ -18,6 +20,8 @@ public abstract class Zwierze extends Organizm{
     public void akcja(int speed)
     {
         Random rand = new Random();
+        poprzedniX=getX();
+        poprzedniY = getY();
         int x = (rand.nextInt(3)-1)*speed;
         int y = (rand.nextInt(3)-1)*speed;
         if(getX() + x >0 && getX() + x < this.swiat.winManager.getCols())
@@ -37,12 +41,18 @@ public abstract class Zwierze extends Organizm{
             swiat.dodajOrganizm(Klon());
             akcja();
         }
-        else if(inny.getSila() > getSila())
+        else if(inny.getSila() >= getSila())
             setAlive(false);
         else
             inny.setAlive(false);
     }
 
     public abstract Zwierze Klon();
+
+    public void WrocNaPoprzedniaPozycje()
+    {
+        setX(poprzedniX);
+        setY(poprzedniY);
+    }
 
 }
