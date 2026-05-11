@@ -67,15 +67,13 @@ public abstract class Roslina extends Organizm{
                 continue;
 
             Organizm o = swiat.organizmNaPolu(getX() + mv[0], getY() + mv[1]);
-            if(o==null || !o.getZnak().equals(getZnak()))
-            {
-                // Klonuje rosline w wolnym miejscu
-                Roslina r = Klon();
-                r.setX(getX() + mv[0]);
-                r.setY(getY() + mv[1]);
-                swiat.dodajOrganizm(r);
-                break;
-            }
+            Roslina r = Klon();
+            // Klonuje rosline w wolnym miejscu
+            r.setX(getX() + mv[0]);
+            r.setY(getY() + mv[1]);
+            swiat.dodajOrganizm(r);
+            if(o != null)
+                o.kolizja(r);
         }
     }
 

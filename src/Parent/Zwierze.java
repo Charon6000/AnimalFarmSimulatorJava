@@ -24,10 +24,15 @@ public abstract class Zwierze extends Organizm{
         poprzedniY = getY();
         int x = (rand.nextInt(3)-1)*speed;
         int y = (rand.nextInt(3)-1)*speed;
-        if(getX() + x >0 && getX() + x < this.swiat.winManager.getCols())
+        Organizm o = swiat.organizmNaPolu(getX()+x, getY()+y);
+
+        if(getX() + x >0 && getX() + x < this.swiat.winManager.getCols() && getY() + y >0 && getY() + y < this.swiat.winManager.getRows()) {
             setX(getX() + x);
-        if(getY() + y >0 && getY() + y < this.swiat.winManager.getRows())
             setY(getY() + y);
+
+            if(o != null)
+                o.kolizja(this);
+        }
         zwiekszWiek();
     }
 
@@ -38,8 +43,9 @@ public abstract class Zwierze extends Organizm{
 
         if(inny.getZnak().equals(this.getZnak()))
         {
+            Zwierze klon = Klon();
+            klon.WrocNaPoprzedniaPozycje();
             swiat.dodajOrganizm(Klon());
-            akcja();
         }
         else if(inny.getSila() >= getSila())
             setAlive(false);

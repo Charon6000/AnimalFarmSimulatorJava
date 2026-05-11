@@ -34,6 +34,7 @@ public class Zolw extends Zwierze {
         if(inny instanceof Zwierze && inny.getSila() < 5)
         {
             ((Zwierze) inny).WrocNaPoprzedniaPozycje();
+            setAlive(true);
             return;
         }
         super.kolizja(inny);

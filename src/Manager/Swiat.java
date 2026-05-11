@@ -14,11 +14,13 @@ import java.util.List;
 public class Swiat
 {
     private List<Organizm> organizmy;
+    private List<Organizm> noweOrganizmy;
     public WinManager winManager;
 
     public Swiat(int rows, int cols)
     {
         this.organizmy = new ArrayList<Organizm>();
+        this.noweOrganizmy = new ArrayList<Organizm>();
         winManager = new WinManager(rows, cols, this);
         dodajOrganizm(new WilczeJagody(0,0, this));
         dodajOrganizm(new Owca(15,15, this));
@@ -33,12 +35,15 @@ public class Swiat
 
     public void wykonajTure()
     {
-        usunMartwych();
         sortujOrganizmy();
         for (Organizm o : organizmy) {
-            o.akcja();
+            if(o.getAlive()) o.akcja();
         }
-        sprawdzKolizje();
+
+        organizmy.addAll(noweOrganizmy);
+        noweOrganizmy.clear();
+
+        usunMartwych();
         rysujSwiat();
     }
 
@@ -52,19 +57,22 @@ public class Swiat
 
     public Organizm organizmNaPolu(int x, int y)
     {
-        for (Organizm o : organizmy)
-        {
-            if(o.getX()== x && o.getY() == y)
+        for (Organizm o : organizmy) {
+            if (o.getX() == x && o.getY() == y && o.getAlive())
                 return o;
         }
+
+        for (Organizm o : noweOrganizmy) {
+            if (o.getX() == x && o.getY() == y && o.getAlive())
+                return o;
+        }
+
         return null;
     }
 
     public void dodajOrganizm(Organizm o)
     {
-        javax.swing.SwingUtilities.invokeLater(() -> {
-        organizmy.add(o);
-        });
+        noweOrganizmy.add(o);
     }
 
     private void usunMartwych()
@@ -75,19 +83,6 @@ public class Swiat
             {
                 organizmy.remove(i);
                 i--;
-            }
-        }
-    }
-
-    private void sprawdzKolizje()
-    {
-        for(Organizm a : organizmy)
-        {
-            for(Organizm b : organizmy)
-            {
-                if(a == b) continue;
-                if(a.getX() == b.getX() && a.getY() == b.getY())
-                    b.kolizja(a);
             }
         }
     }

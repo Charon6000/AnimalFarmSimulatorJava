@@ -58,6 +58,7 @@ public class Antylopa extends Zwierze {
             {
                 setX(getX() + mv[0]);
                 setY(getY() + mv[1]);
+                setAlive(true);
                 return;
             }
         }
