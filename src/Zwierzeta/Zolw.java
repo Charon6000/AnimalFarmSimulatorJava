@@ -9,7 +9,7 @@ import java.util.Random;
 public class Zolw extends Zwierze {
     public Zolw(int x, int y, Swiat swiat)
     {
-        super(2,1,"Z", x, y, Color.GREEN, swiat);
+        super(2,1,"Z", x, y, Color.green, swiat);
     }
 
     @Override

@@ -16,11 +16,11 @@ public class Swiat
     {
         this.organizmy = new ArrayList<Organizm>();
         winManager = new WinManager(rows, cols, this);
-        dodajOrganizm(new Wilk(0,0, this));
-        dodajOrganizm(new Owca(15,15, this));
-        dodajOrganizm(new Lis(20,20, this));
-        dodajOrganizm(new Zolw(22,20, this));
-        dodajOrganizm(new Antylopa(22,30, this));
+//        dodajOrganizm(new Wilk(0,0, this));
+//        dodajOrganizm(new Owca(15,15, this));
+//        dodajOrganizm(new Lis(20,20, this));
+//        dodajOrganizm(new Zolw(22,20, this));
+//        dodajOrganizm(new Antylopa(22,30, this));
         rysujSwiat();
     }
 
