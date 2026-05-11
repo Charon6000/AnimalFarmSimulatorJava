@@ -19,6 +19,7 @@ public abstract class Zwierze extends Organizm{
             setX(getX() + x);
         if(getY() + y >0 && getY() + y < this.swiat.winManager.getRows())
             setY(getY() + y);
+        zwiekszWiek();
     }
 
     @Override

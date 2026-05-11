@@ -1,6 +1,7 @@
 package Parent;
 import Manager.Swiat;
 
+import javax.swing.*;
 import java.awt.*;
 
 public abstract class Organizm
@@ -26,9 +27,12 @@ public abstract class Organizm
     public abstract void akcja();
     public abstract void kolizja(Organizm inny);
 
-    public boolean rysuj(int x, int y)
+    public JLabel rysuj()
     {
-        return this.x== x && this.y == y;
+        JLabel komorka = new JLabel(znak, SwingConstants.CENTER);
+        komorka.setOpaque(true);
+        komorka.setBackground(color);
+        return komorka;
     }
 
     public int getSila()

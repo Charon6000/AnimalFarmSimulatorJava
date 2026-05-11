@@ -25,14 +25,17 @@ public class Swiat
 
     public void rysujSwiat()
     {
-        winManager.odswierzPanel();
+        // Opóźnienie odświeżania dla Swing, w przeciwnym wypadku mam exception error
+        javax.swing.SwingUtilities.invokeLater(() -> {
+            winManager.odswierzPanel();
+        });
     }
 
     public Organizm organizmNaPolu(int x, int y)
     {
         for (Organizm o : organizmy)
         {
-            if(o.rysuj(x, y))
+            if(o.getX()== x && o.getY() == y)
                 return o;
         }
         return null;

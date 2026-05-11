@@ -76,9 +76,10 @@ public class WinManager{
                 Organizm o = swiat.organizmNaPolu(i,j);
 
                 if(o != null)
-                {
-                    komorka.setBackground(o.getColor());
-                    komorka.setText(o.getZnak());
+                    komorka = o.rysuj();
+                else {
+                    komorka.setOpaque(true);
+                    komorka.setBackground(Color.WHITE);
                 }
 
                 plansza.add(komorka);
