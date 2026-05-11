@@ -12,9 +12,14 @@ public abstract class Zwierze extends Organizm{
     @Override
     public void akcja()
     {
+        akcja(1);
+    }
+
+    public void akcja(int speed)
+    {
         Random rand = new Random();
-        int x = rand.nextInt(3)-1;
-        int y = rand.nextInt(3)-1;
+        int x = (rand.nextInt(3)-1)*speed;
+        int y = (rand.nextInt(3)-1)*speed;
         if(getX() + x >0 && getX() + x < this.swiat.winManager.getCols())
             setX(getX() + x);
         if(getY() + y >0 && getY() + y < this.swiat.winManager.getRows())
