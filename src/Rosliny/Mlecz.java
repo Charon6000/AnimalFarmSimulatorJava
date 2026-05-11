@@ -4,6 +4,7 @@ import Manager.Swiat;
 import Parent.Roslina;
 
 import java.awt.*;
+import java.util.Random;
 
 public class Mlecz extends Roslina {
     public Mlecz(int x, int y, Swiat swiat)
@@ -19,9 +20,13 @@ public class Mlecz extends Roslina {
     @Override
     public void akcja()
     {
-        super.akcja();
-        super.akcja();
-        super.akcja();
-        wiek-=2;
+        Random rand = new Random();
+        for (int i =0; i<3;i++) {
+            if (rand.nextInt(100) < getSzansaRozprzestrzenienia()) {
+                Rozprzestrzen();
+                break;
+            }
+        }
+        zwiekszWiek();
     }
 }

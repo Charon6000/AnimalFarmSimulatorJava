@@ -1,8 +1,10 @@
 package Manager;
 
 import Parent.Organizm;
+import Rosliny.BarszczSosnowskiego;
 import Rosliny.Mlecz;
 import Rosliny.Trawa;
+import Rosliny.WilczeJagody;
 import Zwierzeta.*;
 
 import java.awt.*;
@@ -18,12 +20,12 @@ public class Swiat
     {
         this.organizmy = new ArrayList<Organizm>();
         winManager = new WinManager(rows, cols, this);
-        dodajOrganizm(new Wilk(0,0, this));
+        dodajOrganizm(new WilczeJagody(0,0, this));
         dodajOrganizm(new Owca(15,15, this));
         dodajOrganizm(new Lis(20,20, this));
         dodajOrganizm(new Zolw(22,20, this));
         dodajOrganizm(new Antylopa(22,30, this));
-        dodajOrganizm(new Trawa(0,0,this));
+        dodajOrganizm(new BarszczSosnowskiego(40,40,this));
         dodajOrganizm(new Trawa(5,0,this));
         dodajOrganizm(new Mlecz(10,10,this));
         rysujSwiat();

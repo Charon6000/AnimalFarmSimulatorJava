@@ -74,6 +74,10 @@ public abstract class Organizm
     {
         wiek++;
     }
+    public void zwiekszSile(int s)
+    {
+        sila+=s;
+    }
     public void setAlive(boolean alive)
     {
         isAlive = alive;

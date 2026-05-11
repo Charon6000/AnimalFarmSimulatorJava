@@ -48,7 +48,7 @@ public abstract class Roslina extends Organizm{
         this.szansaRozprzestrzenienia = szansaRozprzestrzenienia;
     }
 
-    private void Rozprzestrzen()
+    protected void Rozprzestrzen()
     {
         // Lista losowych mozliwosci rozprzestrzenienia
         List<int[]> movelist = Arrays.asList(
