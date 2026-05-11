@@ -31,8 +31,12 @@ public class Swiat
 
     public void wykonajTure()
     {
-        for (Organizm o : organizmy)
+        usunMartwych();
+        sortujOrganizmy();
+        for (Organizm o : organizmy) {
             o.akcja();
+        }
+        sprawdzKolizje();
         rysujSwiat();
     }
 
@@ -58,6 +62,40 @@ public class Swiat
     {
         javax.swing.SwingUtilities.invokeLater(() -> {
         organizmy.add(o);
+        });
+    }
+
+    private void usunMartwych()
+    {
+        for (int i = 0; i < organizmy.size(); i++)
+        {
+            if(!organizmy.get(i).getAlive())
+            {
+                organizmy.remove(i);
+                i--;
+            }
+        }
+    }
+
+    private void sprawdzKolizje()
+    {
+        for(Organizm a : organizmy)
+        {
+            for(Organizm b : organizmy)
+            {
+                if(a == b) continue;
+                if(a.getX() == b.getX() && a.getY() == b.getY())
+                    a.kolizja(b);
+            }
+        }
+    }
+
+    private void sortujOrganizmy()
+    {
+        organizmy.sort((a,b)->{
+            if(a.getInicjatywa() != b.getInicjatywa())
+                return Integer.compare(a.getInicjatywa(), b.getInicjatywa());
+            return Integer.compare(a.getWiek(), b.getWiek());
         });
     }
 }
