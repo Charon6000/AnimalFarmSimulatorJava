@@ -6,7 +6,8 @@ import java.awt.*;
 
 public abstract class Organizm
 {
-    private int sila, inicjatywa, wiek;
+    private int sila, inicjatywa;
+    protected int wiek;
     private int x, y;
     protected Swiat swiat;
     private Color color;

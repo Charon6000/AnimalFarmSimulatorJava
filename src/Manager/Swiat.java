@@ -1,6 +1,7 @@
 package Manager;
 
 import Parent.Organizm;
+import Rosliny.Mlecz;
 import Rosliny.Trawa;
 import Zwierzeta.*;
 
@@ -24,7 +25,7 @@ public class Swiat
 //        dodajOrganizm(new Antylopa(22,30, this));
         dodajOrganizm(new Trawa(0,0,this));
         dodajOrganizm(new Trawa(5,0,this));
-        dodajOrganizm(new Trawa(10,10,this));
+        dodajOrganizm(new Mlecz(10,10,this));
         rysujSwiat();
     }
 

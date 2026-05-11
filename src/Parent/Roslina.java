@@ -26,7 +26,6 @@ public abstract class Roslina extends Organizm{
             Rozprzestrzen();
 
         zwiekszWiek();
-
     }
 
     @Override
