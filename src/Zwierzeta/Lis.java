@@ -22,7 +22,7 @@ public class Lis extends Zwierze {
         List<int[]> movelist = Arrays.asList(
                 new int[]{1,1},   new int[]{1,0},  new int[]{1,-1},
                 new int[]{-1,1},  new int[]{-1,0}, new int[]{-1,-1},
-                new int[]{0,1},   new int[]{0,1}
+                new int[]{0,1},   new int[]{0,-1}
         );
         Collections.shuffle(movelist);
 

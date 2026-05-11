@@ -10,7 +10,9 @@ import java.util.List;
 import java.util.Random;
 
 public abstract class Roslina extends Organizm{
-    int szansaRozprzestrzenienia = 20;
+
+    int szansaRozprzestrzenienia = 20; // Szansa w procentach
+
     public Roslina(int sila, String znak, int x, int y, Color color, Swiat swiat)
     {
         super(sila, 0, znak, x, y, color, swiat);
@@ -26,6 +28,9 @@ public abstract class Roslina extends Organizm{
         zwiekszWiek();
 
     }
+
+    @Override
+    public void kolizja(Organizm inny){}
 
     public int getSzansaRozprzestrzenienia()
     {
@@ -43,7 +48,7 @@ public abstract class Roslina extends Organizm{
         List<int[]> movelist = Arrays.asList(
                 new int[]{1,1},   new int[]{1,0},  new int[]{1,-1},
                 new int[]{-1,1},  new int[]{-1,0}, new int[]{-1,-1},
-                new int[]{0,1},   new int[]{0,1}
+                new int[]{0,1},   new int[]{0,-1}
         );
         Collections.shuffle(movelist);
 
@@ -56,12 +61,13 @@ public abstract class Roslina extends Organizm{
                 continue;
 
             Organizm o = swiat.organizmNaPolu(getX() + mv[0], getY() + mv[1]);
-            if(!(o instanceof Roslina))
+            if(o==null || !o.getZnak().equals(getZnak()))
             {
                 // Klonuje rosline w wolnym miejscu
-                o = Klon();
-                o.setX(getX() + mv[0]);
-                o.setY(getY() + mv[1]);
+                Roslina r = Klon();
+                r.setX(getX() + mv[0]);
+                r.setY(getY() + mv[1]);
+                swiat.dodajOrganizm(r);
                 break;
             }
         }
