@@ -12,6 +12,7 @@ public abstract class Organizm
     protected Swiat swiat;
     private Color color;
     private String znak;
+    private boolean isAlive;
 
     protected Organizm(int sila, int inicjatywa, String znak,int x, int y, Color color, Swiat swiat)
     {
@@ -23,6 +24,7 @@ public abstract class Organizm
         this.y = y;
         this.color = color;
         this.swiat = swiat;
+        this.isAlive = true;
     }
 
     public abstract void akcja();
@@ -56,6 +58,7 @@ public abstract class Organizm
     {
         return y;
     }
+    public boolean getAlive(){return isAlive;}
     public String getZnak(){return znak;}
     public Color getColor(){return color;}
 
@@ -70,6 +73,10 @@ public abstract class Organizm
     public void zwiekszWiek()
     {
         wiek++;
+    }
+    public void setAlive(boolean alive)
+    {
+        isAlive = alive;
     }
 
 }

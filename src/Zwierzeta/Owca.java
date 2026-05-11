@@ -10,4 +10,8 @@ public class Owca extends Zwierze {
     {
         super(4,4,"O", x,y, Color.lightGray, swiat);
     }
+    @Override
+    public Owca Klon() {
+        return new Owca(getX(), getY(), swiat);
+    }
 }

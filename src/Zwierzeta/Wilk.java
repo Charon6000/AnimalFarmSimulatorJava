@@ -10,4 +10,9 @@ public class Wilk extends Zwierze {
     {
         super(9,5,"W",x,y, Color.BLACK, swiat);
     }
+
+    @Override
+    public Wilk Klon() {
+        return new Wilk(getX(), getY(), swiat);
+    }
 }

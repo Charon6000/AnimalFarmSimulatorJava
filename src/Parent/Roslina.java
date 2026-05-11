@@ -29,7 +29,14 @@ public abstract class Roslina extends Organizm{
     }
 
     @Override
-    public void kolizja(Organizm inny){}
+    public void kolizja(Organizm inny){
+        if(this == inny || !inny.getAlive()) return;
+
+        if(inny.getSila() > getSila())
+            setAlive(false);
+        else
+            inny.setAlive(false);
+    }
 
     public int getSzansaRozprzestrzenienia()
     {

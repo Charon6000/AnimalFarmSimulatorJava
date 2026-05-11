@@ -22,4 +22,9 @@ public class Zolw extends Zwierze {
             zwiekszWiek();
     }
 
+    @Override
+    public Zolw Klon() {
+        return new Zolw(getX(), getY(), swiat);
+    }
+
 }

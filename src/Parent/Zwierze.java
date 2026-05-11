@@ -30,12 +30,19 @@ public abstract class Zwierze extends Organizm{
     @Override
     public void kolizja(Organizm inny)
     {
-        if(this == inny) return;
+        if(this == inny || !inny.getAlive()) return;
 
         if(inny.getZnak().equals(this.getZnak()))
         {
-            swiat.dodajOrganizm(this);
+            swiat.dodajOrganizm(Klon());
             akcja();
         }
+        else if(inny.getSila() > getSila())
+            setAlive(false);
+        else
+            inny.setAlive(false);
     }
+
+    public abstract Zwierze Klon();
+
 }

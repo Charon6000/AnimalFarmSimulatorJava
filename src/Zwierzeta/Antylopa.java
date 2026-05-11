@@ -17,4 +17,9 @@ public class Antylopa extends Zwierze {
         akcja(2);
     }
 
+    @Override
+    public Antylopa Klon() {
+        return new Antylopa(getX(), getY(), swiat);
+    }
+
 }
