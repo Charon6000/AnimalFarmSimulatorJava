@@ -46,6 +46,8 @@ public class WinManager{
         JButton saveButton = new JButton("Zapisz świat");
         JButton loadButton = new JButton("Wczytaj świat");
 
+        nextTurnButton.addActionListener(e -> swiat.wykonajTure());
+
         buttonPanel.add(nextTurnButton);
         buttonPanel.add(saveButton);
         buttonPanel.add(loadButton);
