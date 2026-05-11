@@ -4,6 +4,7 @@ import Parent.Organizm;
 import Zwierzeta.Lis;
 import Zwierzeta.Owca;
 import Zwierzeta.Wilk;
+import Zwierzeta.Zolw;
 
 import java.awt.*;
 import java.util.ArrayList;
@@ -21,6 +22,7 @@ public class Swiat
         dodajOrganizm(new Wilk(0,0, this));
         dodajOrganizm(new Owca(15,15, this));
         dodajOrganizm(new Lis(20,20, this));
+        dodajOrganizm(new Zolw(22,20, this));
         rysujSwiat();
     }
 

@@ -1,0 +1,25 @@
+package Zwierzeta;
+
+import Manager.Swiat;
+import Parent.Zwierze;
+
+import java.awt.*;
+import java.util.Random;
+
+public class Zolw extends Zwierze {
+    public Zolw(int x, int y, Swiat swiat)
+    {
+        super(2,1,"Z", x, y, Color.GREEN, swiat);
+    }
+
+    @Override
+    public void akcja()
+    {
+        Random rand = new Random();
+        if(rand.nextInt(4) == 0)
+            super.akcja();
+        else
+            zwiekszWiek();
+    }
+
+}
