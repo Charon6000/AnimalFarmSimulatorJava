@@ -41,8 +41,7 @@ public abstract class Roslina extends Organizm{
         return szansaRozprzestrzenienia;
     }
 
-    public void setSzansaRozprzestrzenienia(int szansaRozprzestrzenienia)
-    {
+    public void setSzansaRozprzestrzenienia(int szansaRozprzestrzenienia) {
         this.szansaRozprzestrzenienia = szansaRozprzestrzenienia;
     }
 

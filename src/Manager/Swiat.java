@@ -14,29 +14,27 @@ public class Swiat
     private List<Organizm> organizmy;
     private List<Organizm> noweOrganizmy;
     public WinManager winManager;
-    private int klikniety;
+    private int klikniety, tura;
 
-    public Swiat(int rows, int cols)
-    {
+    public Swiat(int rows, int cols) {
         this.organizmy = new ArrayList<Organizm>();
         this.noweOrganizmy = new ArrayList<Organizm>();
         winManager = new WinManager(rows, cols, this);
+        this.tura = 1;
         dodajOrganizm(new Wilk(0,0, this));
         dodajOrganizm(new Wilk(5,5, this));
         dodajOrganizm(new Wilk(3,3, this));
         dodajOrganizm(new Mlecz(3,4, this));
         dodajOrganizm(new Guarana(3,5, this));
-        dodajOrganizm(new BarszczSosnowskiego(3,6, this));
         dodajOrganizm(new Mlecz(22,20, this));
-        dodajOrganizm(new Guarana(22,21, this));
-        dodajOrganizm(new BarszczSosnowskiego(22,22, this));
-        dodajOrganizm(new WilczeJagody(25,30, this));
+        dodajOrganizm(new Owca(22,21, this));
+        dodajOrganizm(new Owca(22,22, this));
+        dodajOrganizm(new Owca(25,30, this));
         dodajOrganizm(new Czlowiek(20,20,this));
         wykonajTure();
     }
 
-    public void wykonajTure()
-    {
+    public void wykonajTure() {
         sortujOrganizmy();
         for (Organizm o : organizmy) {
             if(o.getAlive()) o.akcja();
@@ -47,18 +45,18 @@ public class Swiat
 
         usunMartwych();
         rysujSwiat();
+        this.dodajLog("Tura " + tura);
+        tura++;
     }
 
-    public void rysujSwiat()
-    {
+    public void rysujSwiat() {
         // Opóźnienie odświeżania dla Swing, w przeciwnym wypadku mam exception error
         javax.swing.SwingUtilities.invokeLater(() -> {
             winManager.odswierzPanel();
         });
     }
 
-    public Organizm organizmNaPolu(int x, int y)
-    {
+    public Organizm organizmNaPolu(int x, int y) {
         for (Organizm o : organizmy) {
             if (o.getX() == x && o.getY() == y && o.getAlive())
                 return o;
@@ -77,8 +75,7 @@ public class Swiat
         noweOrganizmy.add(o);
     }
 
-    private void usunMartwych()
-    {
+    private void usunMartwych() {
         for (int i = 0; i < organizmy.size(); i++)
         {
             if(!organizmy.get(i).getAlive())
@@ -89,8 +86,7 @@ public class Swiat
         }
     }
 
-    private void sortujOrganizmy()
-    {
+    private void sortujOrganizmy() {
         organizmy.sort((a,b)->{
             if(a.getInicjatywa() != b.getInicjatywa())
                 return Integer.compare(a.getInicjatywa(), b.getInicjatywa());
@@ -104,4 +100,8 @@ public class Swiat
     }
 
     public int getKlikniety(){return klikniety;}
+
+    public void dodajLog(String log) {
+        winManager.dodajLog(log);
+    }
 }

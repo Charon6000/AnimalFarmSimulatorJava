@@ -52,6 +52,7 @@ public abstract class Zwierze extends Organizm{
         if(inny.getZnak().equals(this.getZnak()))
         {
             Rozprzestrzen();
+            swiat.dodajLog("Rozprzestrzeniono " + getZnak());
             return;
         }
 
@@ -59,33 +60,44 @@ public abstract class Zwierze extends Organizm{
         {
             if(((Zolw) inny).czyOdbija(this)) {
                 WrocNaPoprzedniaPozycje();
+                swiat.dodajLog("Z odbicie " + getZnak());
                 return;
             }
         } else if (inny instanceof Czlowiek) {
             if(((Czlowiek) inny).umiejetnoscAktywna() && getSila() > inny.getSila())
             {
                 ((Czlowiek) inny).Ucieczka(this);
+                swiat.dodajLog("C Ucieczka " + getZnak());
                 return;
             }
         } else if (inny instanceof Antylopa) {
             if(((Antylopa) inny).czyUcieka())
             {
                 ((Antylopa) inny).Ucieczka(this);
+                swiat.dodajLog("A ucieczka przed" + getZnak());
                 return;
             }
         } else if (inny instanceof Guarana) {
             zwiekszSile(3);
             inny.setAlive(false);
+            swiat.dodajLog("G zwieksza sile " + getZnak());
             return;
         } else if (inny instanceof WilczeJagody || inny instanceof BarszczSosnowskiego) {
             this.setAlive(false);
             inny.setAlive(false);
+            swiat.dodajLog(getZnak() + " zabija " + inny.getZnak());
+            swiat.dodajLog(inny.getZnak() + " zabija " + getZnak());
+            return;
         }
 
-        if(inny.getSila() >= getSila())
+        if(inny.getSila() >= getSila()) {
             setAlive(false);
-        else
+            swiat.dodajLog(inny.getZnak() + " zabija " + getZnak());
+        }
+        else {
             inny.setAlive(false);
+            swiat.dodajLog(getZnak() + " zabija " + inny.getZnak());
+        }
     }
 
     public abstract Zwierze Klon();

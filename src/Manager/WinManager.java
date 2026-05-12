@@ -14,8 +14,7 @@ public class WinManager{
     private int rows, cols;
     private Swiat swiat;
 
-    public WinManager(int rows, int cols, Swiat swiat)
-    {
+    public WinManager(int rows, int cols, Swiat swiat) {
         this.rows = rows;
         this.cols = cols;
         this.swiat = swiat;
@@ -117,5 +116,13 @@ public class WinManager{
     public int getCols()
     {
         return cols;
+    }
+
+    public void dodajLog(String log)
+    {
+        logArea.append(log + '\n');
+
+        // przewijanie w dol
+        logArea.setCaretPosition(logArea.getDocument().getLength());
     }
 }

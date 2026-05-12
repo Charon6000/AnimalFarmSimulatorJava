@@ -14,8 +14,7 @@ public class Czlowiek extends Zwierze {
     private int dx, dy, niesmiertelnosc;
     private final Color superColor, normalColor;
 
-    public Czlowiek(int x, int y, Swiat swiat)
-    {
+    public Czlowiek(int x, int y, Swiat swiat) {
         super(5,4,"Cz",x,y, Color.PINK, swiat);
         dx = dy = 0;
         niesmiertelnosc = -1;
@@ -50,8 +49,7 @@ public class Czlowiek extends Zwierze {
         return null;
     }
 
-    private void inputSystem()
-    {
+    private void inputSystem() {
         switch (swiat.getKlikniety())
         {
             case KeyEvent.VK_UP:
@@ -77,19 +75,18 @@ public class Czlowiek extends Zwierze {
         }
     }
 
-    public boolean umiejetnoscAktywna()
-    {
+    public boolean umiejetnoscAktywna() {
         return niesmiertelnosc>=0;
     }
 
-    public void WlaczUmiejetnosc()
-    {
-        if(niesmiertelnosc < 0)
+    public void WlaczUmiejetnosc() {
+        if(niesmiertelnosc < 0) {
             niesmiertelnosc = 5;
+            swiat.dodajLog("C wlacza umiejetnosc");
+        }
     }
 
-    public void Ucieczka(Organizm inny)
-    {
+    public void Ucieczka(Organizm inny) {
         // Lista losowych ruchów
         List<int[]> movelist = Arrays.asList(
                 new int[]{1,1},   new int[]{1,0},   new int[]{1,-1},
