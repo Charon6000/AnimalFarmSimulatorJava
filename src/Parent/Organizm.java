@@ -92,5 +92,7 @@ public abstract class Organizm
 
     public abstract Organizm Klon();
 
+    protected abstract void Rozprzestrzen();
+
 
 }

@@ -1,13 +1,13 @@
 package Parent;
 import Manager.Swiat;
 import java.awt.Color;
+import java.nio.channels.WritableByteChannel;
 import java.util.Random;
 
 public abstract class Zwierze extends Organizm{
     protected int poprzedniX, poprzedniY;
 
-    public Zwierze(int sila, int inicjatywa, String znak, int x, int y, Color color, Swiat swiat)
-    {
+    public Zwierze(int sila, int inicjatywa, String znak, int x, int y, Color color, Swiat swiat) {
         super(sila, inicjatywa, znak, x, y, color, swiat);
     }
 
@@ -17,8 +17,7 @@ public abstract class Zwierze extends Organizm{
         akcja(1);
     }
 
-    public void akcja(int speed)
-    {
+    public void akcja(int speed) {
         Random rand = new Random();
         poprzedniX=getX();
         poprzedniY = getY();
@@ -37,17 +36,12 @@ public abstract class Zwierze extends Organizm{
     }
 
     @Override
-    public void kolizja(Organizm inny)
-    {
+    public void kolizja(Organizm inny) {
         if(this == inny || !inny.getAlive()) return;
 
         if(inny.getZnak().equals(this.getZnak()))
         {
-            Random rand = new Random();
-            Zwierze klon = Klon();
-            klon.setX(klon.getX() + rand.nextInt(3)-1);
-            klon.setY(klon.getY() + rand.nextInt(3)-1);
-            swiat.dodajOrganizm(klon);
+            Rozprzestrzen();
         }
         else if(inny.getSila() >= getSila())
             setAlive(false);
@@ -57,10 +51,23 @@ public abstract class Zwierze extends Organizm{
 
     public abstract Zwierze Klon();
 
-    public void WrocNaPoprzedniaPozycje()
-    {
+    public void WrocNaPoprzedniaPozycje() {
         setX(poprzedniX);
         setY(poprzedniY);
     }
 
+    @Override
+    protected void Rozprzestrzen() {
+        Random rand = new Random();
+        int dx = getX() + rand.nextInt(3)-1;
+        int dy = getY() + rand.nextInt(3)-1;
+        Organizm o = swiat.organizmNaPolu(dx,dy);
+        if(o== null || !o.getAlive()) {
+            Zwierze klon = Klon();
+            klon.setX(dx);
+            klon.setY(dy);
+            swiat.dodajOrganizm(klon);
+        }
+        WrocNaPoprzedniaPozycje();
+    }
 }

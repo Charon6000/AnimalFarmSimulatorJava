@@ -13,14 +13,12 @@ public abstract class Roslina extends Organizm{
 
     int szansaRozprzestrzenienia = 10; // Szansa w procentach
 
-    public Roslina(int sila, String znak, int x, int y, Color color, Swiat swiat)
-    {
+    public Roslina(int sila, String znak, int x, int y, Color color, Swiat swiat) {
         super(sila, 0, znak, x, y, color, swiat);
     }
 
     @Override
-    public void akcja()
-    {
+    public void akcja() {
         Random rand = new Random();
         if(rand.nextInt(100)<szansaRozprzestrzenienia)
             Rozprzestrzen();
@@ -48,8 +46,8 @@ public abstract class Roslina extends Organizm{
         this.szansaRozprzestrzenienia = szansaRozprzestrzenienia;
     }
 
-    protected void Rozprzestrzen()
-    {
+    @Override
+    protected void Rozprzestrzen() {
         // Lista losowych mozliwosci rozprzestrzenienia
         List<int[]> movelist = Arrays.asList(
                 new int[]{1,1},   new int[]{1,0},  new int[]{1,-1},
