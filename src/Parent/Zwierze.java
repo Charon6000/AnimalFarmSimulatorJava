@@ -43,9 +43,11 @@ public abstract class Zwierze extends Organizm{
 
         if(inny.getZnak().equals(this.getZnak()))
         {
+            Random rand = new Random();
             Zwierze klon = Klon();
-            klon.WrocNaPoprzedniaPozycje();
-            swiat.dodajOrganizm(Klon());
+            klon.setX(klon.getX() + rand.nextInt(3)-1);
+            klon.setY(klon.getY() + rand.nextInt(3)-1);
+            swiat.dodajOrganizm(klon);
         }
         else if(inny.getSila() >= getSila())
             setAlive(false);

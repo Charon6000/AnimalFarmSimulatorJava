@@ -11,7 +11,7 @@ import java.util.Random;
 
 public abstract class Roslina extends Organizm{
 
-    int szansaRozprzestrzenienia = 20; // Szansa w procentach
+    int szansaRozprzestrzenienia = 10; // Szansa w procentach
 
     public Roslina(int sila, String znak, int x, int y, Color color, Swiat swiat)
     {

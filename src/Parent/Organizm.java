@@ -3,11 +3,13 @@ import Manager.Swiat;
 
 import javax.swing.*;
 import java.awt.*;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
 
 public abstract class Organizm
 {
-    private int sila, inicjatywa;
-    protected int wiek;
+    private int sila, inicjatywa,wiek;
     private int x, y;
     protected Swiat swiat;
     private Color color;
@@ -28,59 +30,67 @@ public abstract class Organizm
     }
 
     public abstract void akcja();
+
     public abstract void kolizja(Organizm inny);
 
-    public JLabel rysuj()
-    {
+    public JLabel rysuj() {
         JLabel komorka = new JLabel(znak, SwingConstants.CENTER);
         komorka.setOpaque(true);
         komorka.setBackground(color);
         return komorka;
     }
 
-    public int getSila()
-    {
+    public int getSila() {
         return sila;
     }
-    public int getInicjatywa()
-    {
+
+    public int getInicjatywa() {
         return inicjatywa;
     }
-    public int getWiek()
-    {
+
+    public int getWiek() {
         return wiek;
     }
-    public int getX()
-    {
+
+    public int getX() {
         return x;
     }
-    public int getY()
-    {
+
+    public int getY() {
         return y;
     }
+
     public boolean getAlive(){return isAlive;}
     public String getZnak(){return znak;}
     public Color getColor(){return color;}
 
-    public void setX(int x)
-    {
+    public void setX(int x) {
         this.x = x;
     }
-    public void setY(int y)
-    {
+
+    public void setY(int y) {
         this.y= y;
     }
-    public void zwiekszWiek()
-    {
+
+    public void zwiekszWiek() {
         wiek++;
     }
-    public void zwiekszSile(int s)
-    {
+
+    public void zmniejszWiek() {
+        wiek--;
+    }
+
+    public void zwiekszSile(int s) {
         sila+=s;
     }
-    public void setAlive(boolean alive)
-    {
+
+    public void setAlive(boolean alive) {
         isAlive = alive;
     }
+
+    public void setColor(Color newColor){color=newColor;}
+
+    public abstract Organizm Klon();
+
 
 }
