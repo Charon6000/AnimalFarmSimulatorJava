@@ -112,6 +112,5 @@ public class Czlowiek extends Zwierze {
                 return;
             }
         }
-        super.kolizja(inny);
     }
 }

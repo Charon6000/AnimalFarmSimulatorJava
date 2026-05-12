@@ -1,5 +1,7 @@
 package Manager;
 import Parent.Organizm;
+import Rosliny.*;
+import Zwierzeta.*;
 
 import javax.swing.*;
 import java.awt.*;
@@ -7,6 +9,7 @@ import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.util.Objects;
 
 public class WinManager{
     private JFrame frame;
@@ -66,8 +69,16 @@ public class WinManager{
         animalComboBox.addItem("Owca");
         animalComboBox.addItem("Wilk");
         animalComboBox.addItem("Zolw");
+        animalComboBox.addItem("Barszcz Sosnowskiego");
+        animalComboBox.addItem("Guarana");
+        animalComboBox.addItem("Mlecz");
+        animalComboBox.addItem("Trawa");
+        animalComboBox.addItem("Wilcze Jagody");
 
-        nextTurnButton.addActionListener(e -> swiat.wykonajTure());
+        nextTurnButton.addActionListener(e -> {
+            swiat.wykonajTure();
+            frame.requestFocus();
+        });
 
         buttonPanel.add(nextTurnButton);
         buttonPanel.add(animalComboBox);
@@ -117,7 +128,43 @@ public class WinManager{
                 komorka.addMouseListener(new MouseAdapter() {
                     @Override
                     public void mouseClicked(MouseEvent e) {
-                        swiat.dodajLog("Kliknieto " + finalI + " "+ finalJ);
+                        Organizm o = null;
+                        switch (Objects.requireNonNull(animalComboBox.getSelectedItem()).toString())
+                        {
+                            case "Antylopa":
+                                o = new Antylopa(finalI, finalJ, swiat);
+                                break;
+                            case "Lis":
+                                o = new Lis(finalI, finalJ, swiat);
+                                break;
+                            case "Owca":
+                                o = new Owca(finalI, finalJ, swiat);
+                                break;
+                            case "Zolw":
+                                o = new Zolw(finalI, finalJ, swiat);
+                                break;
+                            case "Wilk":
+                                o = new Wilk(finalI, finalJ, swiat);
+                                break;
+                            case "Barszcz Sosnowskiego":
+                                o = new BarszczSosnowskiego(finalI, finalJ, swiat);
+                                break;
+                            case "Guarana":
+                                o = new Guarana(finalI, finalJ, swiat);
+                                break;
+                            case "Mlecz":
+                                o = new Mlecz(finalI, finalJ, swiat);
+                                break;
+                            case "Trawa":
+                                o = new Trawa(finalI, finalJ, swiat);
+                                break;
+                            case "Wilcze Jagody":
+                                o = new WilczeJagody(finalI, finalJ, swiat);
+                                break;
+                        }
+                        swiat.dodajOrganizm(o);
+                        swiat.wykonajTure();
+                        frame.requestFocus();
                     }
                 });
 

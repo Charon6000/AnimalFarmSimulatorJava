@@ -51,7 +51,6 @@ public class Antylopa extends Zwierze {
                 return;
             }
         }
-        super.kolizja(inny);
     }
 
     @Override

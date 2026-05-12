@@ -16,8 +16,7 @@ public abstract class Organizm
     private String znak;
     private boolean isAlive;
 
-    protected Organizm(int sila, int inicjatywa, String znak,int x, int y, Color color, Swiat swiat)
-    {
+    protected Organizm(int sila, int inicjatywa, String znak,int x, int y, Color color, Swiat swiat) {
         wiek = 0;
         this.sila = sila;
         this.inicjatywa = inicjatywa;
@@ -60,9 +59,17 @@ public abstract class Organizm
         return y;
     }
 
-    public boolean getAlive(){return isAlive;}
-    public String getZnak(){return znak;}
-    public Color getColor(){return color;}
+    public boolean getAlive() {
+        return isAlive;
+    }
+
+    public String getZnak(){
+        return znak;
+    }
+
+    public Color getColor(){
+        return color;
+    }
 
     public void setX(int x) {
         this.x = x;
