@@ -28,17 +28,9 @@ public class Zolw extends Zwierze {
         return new Zolw(getX(), getY(), swiat);
     }
 
-    @Override
-    public void kolizja(Organizm inny)
+    public boolean czyOdbija(Organizm inny)
     {
-        if(inny instanceof Zwierze && inny.getSila() < 5)
-        {
-            ((Zwierze) inny).WrocNaPoprzedniaPozycje();
-            setAlive(true);
-            return;
-        }
-        super.kolizja(inny);
-
+        return (inny instanceof Zwierze && inny.getSila() < 5);
     }
 
 }

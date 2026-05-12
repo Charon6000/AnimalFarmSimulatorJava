@@ -22,18 +22,7 @@ public class Antylopa extends Zwierze {
         akcja(2);
     }
 
-    @Override
-    public void kolizja(Organizm inny) {
-        Random rand = new Random();
-        if(rand.nextInt(2) == 0)
-        {
-            Ucieczka(inny);
-            return;
-        }
-        super.kolizja(inny);
-    }
-
-    private void Ucieczka(Organizm inny)
+    public void Ucieczka(Organizm inny)
     {
         // Lista losowych ruchów
         List<int[]> movelist = Arrays.asList(
@@ -68,6 +57,11 @@ public class Antylopa extends Zwierze {
     @Override
     public Antylopa Klon() {
         return new Antylopa(getX(), getY(), swiat);
+    }
+
+    public  boolean czyUcieka()
+    {
+        return new Random().nextInt(2) == 0;
     }
 
 }

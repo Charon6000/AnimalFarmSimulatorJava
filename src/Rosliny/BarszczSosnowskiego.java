@@ -37,19 +37,13 @@ public class BarszczSosnowskiego extends Roslina {
 
     private void zabijajSasiadow()
     {
-        // Lista losowych sasiadow
-        List<int[]> movelist = Arrays.asList(
-                new int[]{1,1},   new int[]{1,0},  new int[]{1,-1},
-                new int[]{-1,1},  new int[]{-1,0}, new int[]{-1,-1},
-                new int[]{0,1},   new int[]{0,-1}
-        );
-
-        // Sprawdzam czy okolicy sa zwierzeta
-        for (int[] mv : movelist)
-        {
-            Organizm o = swiat.organizmNaPolu(getX() + mv[0], getY() + mv[1]);
-            if(o instanceof Zwierze)
-                o.setAlive(false);
+        // Sprawdzam czy okolicy sa zwierzeta i je usuwam
+        for (int dy = -1; dy <=1; dy++) {
+            for (int dx = -1; dx <=1; dx++) {
+                Organizm o = swiat.organizmNaPolu(getX() + dx, getY() + dy);
+                if (o instanceof Zwierze)
+                    o.setAlive(false);
+            }
         }
     }
 }

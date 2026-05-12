@@ -1,11 +1,17 @@
 package Parent;
 import Manager.Swiat;
+import Rosliny.BarszczSosnowskiego;
+import Rosliny.Guarana;
+import Rosliny.WilczeJagody;
+import Zwierzeta.Antylopa;
+import Zwierzeta.Czlowiek;
+import Zwierzeta.Zolw;
+
 import java.awt.Color;
-import java.nio.channels.WritableByteChannel;
 import java.util.Random;
 
 public abstract class Zwierze extends Organizm{
-    protected int poprzedniX, poprzedniY;
+    private int poprzedniX, poprzedniY;
 
     public Zwierze(int sila, int inicjatywa, String znak, int x, int y, Color color, Swiat swiat) {
         super(sila, inicjatywa, znak, x, y, color, swiat);
@@ -19,18 +25,22 @@ public abstract class Zwierze extends Organizm{
 
     public void akcja(int speed) {
         Random rand = new Random();
-        poprzedniX=getX();
+        poprzedniX= getX();
         poprzedniY = getY();
-        int x = (rand.nextInt(3)-1)*speed;
-        int y = (rand.nextInt(3)-1)*speed;
-        Organizm o = swiat.organizmNaPolu(getX()+x, getY()+y);
+        int dx = getX() + (rand.nextInt(3)-1) * speed;
+        int dy = getY() + (rand.nextInt(3)-1) * speed;
+        Organizm o = swiat.organizmNaPolu(dx, dy);
 
-        if(getX() + x >0 && getX() + x < this.swiat.winManager.getCols() && getY() + y >0 && getY() + y < this.swiat.winManager.getRows()) {
-            setX(getX() + x);
-            setY(getY() + y);
+        if(dx >0 && dx < this.swiat.winManager.getCols() && dy >0 && dy < this.swiat.winManager.getRows()) {
+            setX(dx);
+            setY(dy);
 
-            if(o != null)
-                o.kolizja(this);
+            if(o != null) {
+                if (o.getSila() < getSila())
+                    o.kolizja(this);
+                else
+                    this.kolizja(o);
+            }
         }
         zwiekszWiek();
     }
@@ -42,8 +52,37 @@ public abstract class Zwierze extends Organizm{
         if(inny.getZnak().equals(this.getZnak()))
         {
             Rozprzestrzen();
+            return;
         }
-        else if(inny.getSila() >= getSila())
+
+        if(inny instanceof Zolw)
+        {
+            if(((Zolw) inny).czyOdbija(this)) {
+                WrocNaPoprzedniaPozycje();
+                return;
+            }
+        } else if (inny instanceof Czlowiek) {
+            if(((Czlowiek) inny).umiejetnoscAktywna() && getSila() > inny.getSila())
+            {
+                ((Czlowiek) inny).Ucieczka(this);
+                return;
+            }
+        } else if (inny instanceof Antylopa) {
+            if(((Antylopa) inny).czyUcieka())
+            {
+                ((Antylopa) inny).Ucieczka(this);
+                return;
+            }
+        } else if (inny instanceof Guarana) {
+            zwiekszSile(3);
+            inny.setAlive(false);
+            return;
+        } else if (inny instanceof WilczeJagody || inny instanceof BarszczSosnowskiego) {
+            this.setAlive(false);
+            inny.setAlive(false);
+        }
+
+        if(inny.getSila() >= getSila())
             setAlive(false);
         else
             inny.setAlive(false);
@@ -69,5 +108,21 @@ public abstract class Zwierze extends Organizm{
             swiat.dodajOrganizm(klon);
         }
         WrocNaPoprzedniaPozycje();
+    }
+
+    public int getPoprzedniX() {
+        return poprzedniX;
+    }
+
+    public int getPoprzedniY() {
+        return poprzedniY;
+    }
+
+    public void setPoprzedniX(int poprzedniX) {
+        this.poprzedniX = poprzedniX;
+    }
+
+    public void setPoprzedniY(int poprzedniY) {
+        this.poprzedniY = poprzedniY;
     }
 }

@@ -1,10 +1,7 @@
 package Manager;
 
 import Parent.Organizm;
-import Rosliny.BarszczSosnowskiego;
-import Rosliny.Mlecz;
-import Rosliny.Trawa;
-import Rosliny.WilczeJagody;
+import Rosliny.*;
 import Zwierzeta.*;
 
 import java.awt.*;
@@ -27,15 +24,14 @@ public class Swiat
         dodajOrganizm(new Wilk(0,0, this));
         dodajOrganizm(new Wilk(5,5, this));
         dodajOrganizm(new Wilk(3,3, this));
-        dodajOrganizm(new Trawa(22,20, this));
-        dodajOrganizm(new Trawa(22,21, this));
-        dodajOrganizm(new Trawa(22,22, this));
-        dodajOrganizm(new Trawa(22,23, this));
-        dodajOrganizm(new Antylopa(22,30, this));
-        dodajOrganizm(new Antylopa(23,30, this));
-        dodajOrganizm(new Antylopa(24,30, this));
-        dodajOrganizm(new Antylopa(25,30, this));
-        dodajOrganizm(new Czlowiek(40,40,this));
+        dodajOrganizm(new Mlecz(3,4, this));
+        dodajOrganizm(new Guarana(3,5, this));
+        dodajOrganizm(new BarszczSosnowskiego(3,6, this));
+        dodajOrganizm(new Mlecz(22,20, this));
+        dodajOrganizm(new Guarana(22,21, this));
+        dodajOrganizm(new BarszczSosnowskiego(22,22, this));
+        dodajOrganizm(new WilczeJagody(25,30, this));
+        dodajOrganizm(new Czlowiek(20,20,this));
         wykonajTure();
     }
 

@@ -9,11 +9,10 @@ import java.awt.event.KeyEvent;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
-import java.util.Random;
 
 public class Czlowiek extends Zwierze {
     private int dx, dy, niesmiertelnosc;
-    private Color superColor, normalColor;
+    private final Color superColor, normalColor;
 
     public Czlowiek(int x, int y, Swiat swiat)
     {
@@ -44,16 +43,6 @@ public class Czlowiek extends Zwierze {
             setColor(superColor);
         else
             setColor(normalColor);
-    }
-
-    @Override
-    public void kolizja(Organizm inny) {
-        if(umiejetnoscAktywna()) {
-            if(inny.getSila() > getSila())
-                Ucieczka(inny);
-            return;
-        }
-        super.kolizja(inny);
     }
 
     @Override
@@ -88,7 +77,7 @@ public class Czlowiek extends Zwierze {
         }
     }
 
-    private boolean umiejetnoscAktywna()
+    public boolean umiejetnoscAktywna()
     {
         return niesmiertelnosc>=0;
     }
@@ -99,7 +88,7 @@ public class Czlowiek extends Zwierze {
             niesmiertelnosc = 5;
     }
 
-    private void Ucieczka(Organizm inny)
+    public void Ucieczka(Organizm inny)
     {
         // Lista losowych ruchów
         List<int[]> movelist = Arrays.asList(

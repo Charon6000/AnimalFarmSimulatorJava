@@ -3,17 +3,15 @@ import Manager.Swiat;
 
 import javax.swing.*;
 import java.awt.*;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
 
 public abstract class Organizm
 {
-    private int sila, inicjatywa,wiek;
+    private int sila, wiek;
+    private final int inicjatywa;
     private int x, y;
     protected Swiat swiat;
     private Color color;
-    private String znak;
+    private final String znak;
     private boolean isAlive;
 
     protected Organizm(int sila, int inicjatywa, String znak,int x, int y, Color color, Swiat swiat)
