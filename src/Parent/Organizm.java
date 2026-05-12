@@ -3,6 +3,8 @@ import Manager.Swiat;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 
 public abstract class Organizm
 {
@@ -11,7 +13,7 @@ public abstract class Organizm
     private int x, y;
     protected Swiat swiat;
     private Color color;
-    private final String znak;
+    private String znak;
     private boolean isAlive;
 
     protected Organizm(int sila, int inicjatywa, String znak,int x, int y, Color color, Swiat swiat)

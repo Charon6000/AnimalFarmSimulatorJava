@@ -5,6 +5,8 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 
 public class WinManager{
     private JFrame frame;
@@ -13,6 +15,7 @@ public class WinManager{
     private JScrollPane scrollArea;
     private int rows, cols;
     private Swiat swiat;
+    private JComboBox animalComboBox;
 
     public WinManager(int rows, int cols, Swiat swiat) {
         this.rows = rows;
@@ -32,8 +35,7 @@ public class WinManager{
         });
     }
 
-    private void TworzOkno()
-    {
+    private void TworzOkno() {
         //Stworzenie okna
         frame = new JFrame("Wirtualny Świat");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -53,17 +55,27 @@ public class WinManager{
         frame.add(plansza, BorderLayout.CENTER);
 
         //panel z przyciskami
-        buttonPanel = new JPanel(new GridLayout(3,1));
+        buttonPanel = new JPanel(new GridLayout(3,2));
         JButton nextTurnButton = new JButton("Nastepna tura");
         JButton saveButton = new JButton("Zapisz świat");
         JButton loadButton = new JButton("Wczytaj świat");
 
+        animalComboBox = new JComboBox<>();
+        animalComboBox.addItem("Antylopa");
+        animalComboBox.addItem("Wilk");
+        animalComboBox.addItem("Owca");
+        animalComboBox.addItem("Wilk");
+        animalComboBox.addItem("Zolw");
+
         nextTurnButton.addActionListener(e -> swiat.wykonajTure());
 
         buttonPanel.add(nextTurnButton);
+        buttonPanel.add(animalComboBox);
         buttonPanel.add(saveButton);
         buttonPanel.add(loadButton);
+
         frame.add(buttonPanel, BorderLayout.SOUTH);
+
 
         //panel ze zdarzeniami
         logPanel = new JPanel(new BorderLayout());
@@ -85,8 +97,7 @@ public class WinManager{
         odswierzPanel();
     }
 
-    public void odswierzPanel()
-    {
+    public void odswierzPanel() {
         plansza.removeAll();
         for (int i = 0; i < rows; i++) {
             for(int j = 0; j < cols; j++)
@@ -101,6 +112,15 @@ public class WinManager{
                     komorka.setBackground(Color.WHITE);
                 }
 
+                int finalI = i;
+                int finalJ = j;
+                komorka.addMouseListener(new MouseAdapter() {
+                    @Override
+                    public void mouseClicked(MouseEvent e) {
+                        swiat.dodajLog("Kliknieto " + finalI + " "+ finalJ);
+                    }
+                });
+
                 plansza.add(komorka);
             }
         }
@@ -108,18 +128,15 @@ public class WinManager{
         plansza.repaint();
     }
 
-    public int getRows()
-    {
+    public int getRows() {
         return rows;
     }
 
-    public int getCols()
-    {
+    public int getCols() {
         return cols;
     }
 
-    public void dodajLog(String log)
-    {
+    public void dodajLog(String log) {
         logArea.append(log + '\n');
 
         // przewijanie w dol
