@@ -8,6 +8,7 @@ import Rosliny.WilczeJagody;
 import Zwierzeta.*;
 
 import java.awt.*;
+import java.awt.event.KeyEvent;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -16,21 +17,22 @@ public class Swiat
     private List<Organizm> organizmy;
     private List<Organizm> noweOrganizmy;
     public WinManager winManager;
+    private int klikniety;
 
     public Swiat(int rows, int cols)
     {
         this.organizmy = new ArrayList<Organizm>();
         this.noweOrganizmy = new ArrayList<Organizm>();
         winManager = new WinManager(rows, cols, this);
-        dodajOrganizm(new WilczeJagody(0,0, this));
+        dodajOrganizm(new BarszczSosnowskiego(0,0, this));
         dodajOrganizm(new Owca(15,15, this));
         dodajOrganizm(new Lis(20,20, this));
         dodajOrganizm(new Zolw(22,20, this));
         dodajOrganizm(new Antylopa(22,30, this));
-        dodajOrganizm(new BarszczSosnowskiego(40,40,this));
+        dodajOrganizm(new Czlowiek(40,40,this));
         dodajOrganizm(new Trawa(5,0,this));
         dodajOrganizm(new Mlecz(10,10,this));
-        rysujSwiat();
+        wykonajTure();
     }
 
     public void wykonajTure()
@@ -95,4 +97,11 @@ public class Swiat
             return Integer.compare(a.getWiek(), b.getWiek());
         });
     }
+
+    public void setKlikniety(KeyEvent key)
+    {
+        this.klikniety = key.getKeyCode();
+    }
+
+    public int getKlikniety(){return klikniety;}
 }

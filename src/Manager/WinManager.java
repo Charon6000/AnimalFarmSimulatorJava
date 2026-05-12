@@ -3,6 +3,8 @@ import Parent.Organizm;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
 
 public class WinManager{
     private JFrame frame;
@@ -18,6 +20,17 @@ public class WinManager{
         this.cols = cols;
         this.swiat = swiat;
         TworzOkno();
+
+        //Ustawienie inputu
+        frame.addKeyListener(new KeyAdapter() {
+            @Override
+            public void keyPressed(KeyEvent e) {
+                if(e.getKeyCode() == KeyEvent.VK_UP ||e.getKeyCode() == KeyEvent.VK_DOWN || e.getKeyCode() == KeyEvent.VK_RIGHT || e.getKeyCode() == KeyEvent.VK_LEFT) {
+                    swiat.setKlikniety(e);
+                    swiat.wykonajTure();
+                }
+            }
+        });
     }
 
     private void TworzOkno()
@@ -61,6 +74,11 @@ public class WinManager{
         logPanel.add(new JLabel("           Dziennik zdarzeń"), BorderLayout.NORTH);
         logPanel.add(scrollArea, BorderLayout.CENTER);
         frame.add(logPanel, BorderLayout.EAST);
+
+        // pozwalaja na reakcje na przyciski
+        frame.setFocusable(true);
+        frame.requestFocusInWindow();
+        frame.requestFocus();
 
         frame.pack();
         frame.setVisible(true);
