@@ -5,10 +5,11 @@ import Zwierzeta.*;
 
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.KeyAdapter;
-import java.awt.event.KeyEvent;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
+import java.awt.event.*;
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.nio.file.Files;
 import java.util.Objects;
 
 public class WinManager{
@@ -19,6 +20,7 @@ public class WinManager{
     private int rows, cols;
     private Swiat swiat;
     private JComboBox animalComboBox;
+    private JMenuBar menuBar;
 
     public WinManager(int rows, int cols, Swiat swiat) {
         this.rows = rows;
@@ -48,6 +50,12 @@ public class WinManager{
         JLabel authorLabel = new JLabel("Hubert Witkowski 207985", SwingConstants.CENTER);
         frame.add(authorLabel, BorderLayout.NORTH);
 
+        //Menu
+        menuBar = new JMenuBar();
+        JMenu menuPlik = getJMenu();
+        menuBar.add(menuPlik);
+        frame.setJMenuBar(menuBar);
+
         // dodanie planszy
         plansza = new JPanel(new GridLayout(rows,cols));
         for (int i = 0; i < rows * cols; i++) {
@@ -60,8 +68,6 @@ public class WinManager{
         //panel z przyciskami
         buttonPanel = new JPanel(new GridLayout(3,2));
         JButton nextTurnButton = new JButton("Nastepna tura");
-        JButton saveButton = new JButton("Zapisz świat");
-        JButton loadButton = new JButton("Wczytaj świat");
 
         animalComboBox = new JComboBox<>();
         animalComboBox.addItem("Antylopa");
@@ -82,8 +88,6 @@ public class WinManager{
 
         buttonPanel.add(nextTurnButton);
         buttonPanel.add(animalComboBox);
-        buttonPanel.add(saveButton);
-        buttonPanel.add(loadButton);
 
         frame.add(buttonPanel, BorderLayout.SOUTH);
 
@@ -106,6 +110,30 @@ public class WinManager{
         frame.setVisible(true);
 
         odswierzPanel();
+    }
+
+    private JMenu getJMenu() {
+        JMenu menuPlik = new JMenu("Plik");
+
+        JMenuItem mWczytaj = new JMenuItem("Wczytaj");
+        mWczytaj.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                Wczytaj();
+            }
+        });
+
+        JMenuItem mZapisz = new JMenuItem("Zapisz");
+        mZapisz.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                Zapisz();
+            }
+        });
+
+        menuPlik.add(mWczytaj);
+        menuPlik.add(mZapisz);
+        return menuPlik;
     }
 
     public void odswierzPanel() {
@@ -188,5 +216,45 @@ public class WinManager{
 
         // przewijanie w dol
         logArea.setCaretPosition(logArea.getDocument().getLength());
+    }
+
+    private void Wczytaj() {
+        dodajLog("Wczytujemy");
+        JFileChooser fc = new JFileChooser();
+        if(fc.showOpenDialog(null) == JFileChooser.APPROVE_OPTION)
+        {
+            File plik = fc.getSelectedFile();
+            dodajLog("Wczytano plik " + plik.getAbsolutePath());
+            try {
+                String zawartosc = Files.readString(plik.toPath());
+                dodajLog(zawartosc); // potem wczytaj z zawartosci
+            } catch (IOException e) {
+                dodajLog("Nie udało się wczytać danych z pliku");
+            }
+        }
+        else {
+            dodajLog("Nie udało się wczytać pliku");
+        }
+    }
+
+    private void Zapisz() {
+        JFileChooser fc = new JFileChooser();
+        if(fc.showSaveDialog(null) == JFileChooser.APPROVE_OPTION)
+        {
+            File plik = fc.getSelectedFile();
+            FileWriter fw;
+
+            try {
+                fw = new FileWriter(plik,false);
+                fw.write(swiat.toJson());
+                fw.close();
+            } catch (IOException e) {
+                dodajLog("Nie udało się zapisać pliku");
+            }
+            dodajLog("Zapisano plik " + plik);
+        }
+        else {
+            dodajLog("Nie udało się zapisać pliku");
+        }
     }
 }

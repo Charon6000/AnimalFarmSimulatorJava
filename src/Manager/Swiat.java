@@ -104,4 +104,12 @@ public class Swiat
     public void dodajLog(String log) {
         winManager.dodajLog(log);
     }
+
+    public String toJson() {
+        return "TESTY";
+    }
+
+    public void fromJson(String plik) {
+        Swiat tempswiat = new Swiat(50,50);
+    }
 }
