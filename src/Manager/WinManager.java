@@ -1,12 +1,16 @@
 package Manager;
 import Parent.Organizm;
+import Parent.ZapisaneDane;
 import Rosliny.*;
 import Zwierzeta.*;
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
 
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
 import java.io.File;
+import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -211,6 +215,14 @@ public class WinManager{
         return cols;
     }
 
+    public void setRows(int rows) {
+        this.rows = rows;
+    }
+
+    public void setCols(int cols) {
+        this.cols = cols;
+    }
+
     public void dodajLog(String log) {
         logArea.append(log + '\n');
 
@@ -223,11 +235,12 @@ public class WinManager{
         JFileChooser fc = new JFileChooser();
         if(fc.showOpenDialog(null) == JFileChooser.APPROVE_OPTION)
         {
+            Gson gson = new Gson();
             File plik = fc.getSelectedFile();
             dodajLog("Wczytano plik " + plik.getAbsolutePath());
-            try {
-                String zawartosc = Files.readString(plik.toPath());
-                dodajLog(zawartosc); // potem wczytaj z zawartosci
+
+            try{
+                swiat.setDane(Files.readString(plik.toPath()));
             } catch (IOException e) {
                 dodajLog("Nie udało się wczytać danych z pliku");
             }
@@ -239,15 +252,13 @@ public class WinManager{
 
     private void Zapisz() {
         JFileChooser fc = new JFileChooser();
+        Gson gson = new GsonBuilder().setPrettyPrinting().create();
+        ZapisaneDane dane = swiat.getDane();
         if(fc.showSaveDialog(null) == JFileChooser.APPROVE_OPTION)
         {
             File plik = fc.getSelectedFile();
-            FileWriter fw;
-
-            try {
-                fw = new FileWriter(plik,false);
-                fw.write(swiat.toJson());
-                fw.close();
+            try (FileWriter fw= new FileWriter(plik,false)){
+                gson.toJson(dane, fw);
             } catch (IOException e) {
                 dodajLog("Nie udało się zapisać pliku");
             }

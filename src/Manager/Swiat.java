@@ -1,11 +1,15 @@
 package Manager;
 
 import Parent.Organizm;
+import Parent.ZapisaneDane;
+import Parent.Zwierze;
 import Rosliny.*;
 import Zwierzeta.*;
+import com.google.gson.*;
 
-import java.awt.*;
 import java.awt.event.KeyEvent;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -13,7 +17,7 @@ public class Swiat
 {
     private List<Organizm> organizmy;
     private List<Organizm> noweOrganizmy;
-    public WinManager winManager;
+    public transient WinManager winManager;
     private int klikniety, tura;
 
     public Swiat(int rows, int cols) {
@@ -105,11 +109,83 @@ public class Swiat
         winManager.dodajLog(log);
     }
 
-    public String toJson() {
-        return "TESTY";
+    public ZapisaneDane getDane() {
+        return new ZapisaneDane(organizmy, tura, klikniety, winManager.getRows(), winManager.getCols());
     }
 
-    public void fromJson(String plik) {
-        Swiat tempswiat = new Swiat(50,50);
+    public void setDane(String dane) {
+        JsonObject json = JsonParser.parseString(dane).getAsJsonObject();
+        this.tura = json.get("tura").getAsInt();
+        this.klikniety = json.get("klikniety").getAsInt();
+        this.winManager.setRows(json.get("rows").getAsInt());
+        this.winManager.setCols(json.get("cols").getAsInt());
+        this.organizmy.clear();
+        this.organizmy = organizmyFromJson(json.getAsJsonArray("organizmy"));
+        this.noweOrganizmy = organizmyFromJson(json.getAsJsonArray("noweOrganizmy"));
+        rysujSwiat();
+    }
+
+    public List<Organizm> organizmyFromJson(JsonArray organizmy) {
+        List<Organizm> lista = new ArrayList<Organizm>();
+        if(organizmy == null) return lista;
+        for(int i = 0; i< organizmy.size(); i++)
+        {
+            JsonObject jorg = organizmy.get(i).getAsJsonObject();
+
+            if(!jorg.has("znak")) continue;
+
+            int x = jorg.get("x").getAsInt();
+            int y = jorg.get("y").getAsInt();
+
+            Organizm o = null;
+            switch (jorg.get("znak").getAsString())
+            {
+                case "A": //Antylopa
+                    o = new Antylopa(x,y,this);
+                    break;
+                case "Cz": //Czlowiek
+                    o = new Czlowiek(x,y,this);
+                    break;
+                case "L" ://Lis
+                    o = new Lis(x,y,this);
+                    break;
+                case "O" ://Owca
+                    o = new Owca(x,y,this);
+                    break;
+                case "W" ://Wilk
+                    o = new Wilk(x,y,this);
+                    break;
+                case "Z" ://Zolw
+                    o = new Zolw(x,y,this);
+                    break;
+                case "BS": //Barszcz Sosonowskiego
+                    o = new BarszczSosnowskiego(x,y,this);
+                    break;
+                case "G" ://Guarana
+                    o = new Guarana(x,y,this);
+                    break;
+                case "M" ://Mlecz
+                    o = new Mlecz(x,y,this);
+                    break;
+                case "T" ://Trawa
+                    o = new Trawa(x,y,this);
+                    break;
+                case "WJ": //Wilcze Jagody
+                    o = new WilczeJagody(x,y,this);
+                    break;
+            }
+
+            if(o == null) continue;
+
+            o.setAlive(jorg.get("isAlive").getAsBoolean());
+            o.setSila(jorg.get("sila").getAsInt());
+            o.setWiek(jorg.get("wiek").getAsInt());
+            if(o instanceof Zwierze) {
+                ((Zwierze) o).setPoprzedniX(jorg.get("poprzedniX").getAsInt());
+                ((Zwierze) o).setPoprzedniY(jorg.get("poprzedniY").getAsInt());
+            }
+            lista.add(o);
+        }
+        return lista;
     }
 }

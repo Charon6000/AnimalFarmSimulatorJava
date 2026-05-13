@@ -11,8 +11,8 @@ public abstract class Organizm
     private int sila, wiek;
     private final int inicjatywa;
     private int x, y;
-    protected Swiat swiat;
-    private Color color;
+    protected transient Swiat swiat;
+    private transient Color color;
     private String znak;
     private boolean isAlive;
 
@@ -77,6 +77,18 @@ public abstract class Organizm
 
     public void setY(int y) {
         this.y= y;
+    }
+
+    public void setSila(int s) {
+        this.sila= s;
+    }
+
+    public void setWiek(int w) {
+        this.wiek= w;
+    }
+
+    public void setSwiat(Swiat swiat) {
+        this.swiat= swiat;
     }
 
     public void zwiekszWiek() {
