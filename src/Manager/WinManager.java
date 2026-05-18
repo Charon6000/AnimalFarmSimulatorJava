@@ -1,5 +1,6 @@
 package Manager;
 import Parent.Organizm;
+import Parent.Tryb;
 import Parent.ZapisaneDane;
 import Rosliny.*;
 import Zwierzeta.*;
@@ -25,11 +26,13 @@ public class WinManager{
     private Swiat swiat;
     private JComboBox animalComboBox;
     private JMenuBar menuBar;
+    Tryb tryb;
 
-    public WinManager(int rows, int cols, Swiat swiat) {
+    public WinManager(int rows, int cols, Swiat swiat, Tryb tryb) {
         this.rows = rows;
         this.cols = cols;
         this.swiat = swiat;
+        this.tryb = tryb;
         TworzOkno();
 
         //Ustawienie inputu
@@ -62,11 +65,12 @@ public class WinManager{
 
         // dodanie planszy
         plansza = new JPanel(new GridLayout(rows,cols));
-        for (int i = 0; i < rows * cols; i++) {
-            JPanel tempZw = new JPanel();
-            tempZw.setBackground(Color.WHITE);
-            plansza.add(tempZw);
-        }
+        odswierzPanel();
+//        for (int i = 0; i < rows * cols; i++) {
+//            JPanel tempZw = new JPanel();
+//            tempZw.setBackground(Color.WHITE);
+//            plansza.add(tempZw);
+//        }
         frame.add(plansza, BorderLayout.CENTER);
 
         //panel z przyciskami
@@ -195,7 +199,7 @@ public class WinManager{
                                 break;
                         }
                         swiat.dodajOrganizm(o);
-                        swiat.wykonajTure();
+                        swiat.rysujSwiat();
                         frame.requestFocus();
                     }
                 });

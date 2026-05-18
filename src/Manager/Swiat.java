@@ -1,6 +1,7 @@
 package Manager;
 
 import Parent.Organizm;
+import Parent.Tryb;
 import Parent.ZapisaneDane;
 import Parent.Zwierze;
 import Rosliny.*;
@@ -11,6 +12,7 @@ import java.awt.event.KeyEvent;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Enumeration;
 import java.util.List;
 
 public class Swiat
@@ -20,10 +22,10 @@ public class Swiat
     public transient WinManager winManager;
     private int klikniety, tura;
 
-    public Swiat(int rows, int cols) {
+    public Swiat(int rows, int cols, Tryb tryb) {
         this.organizmy = new ArrayList<Organizm>();
         this.noweOrganizmy = new ArrayList<Organizm>();
-        winManager = new WinManager(rows, cols, this);
+        winManager = new WinManager(rows, cols, this, tryb);
         this.tura = 1;
         dodajOrganizm(new Wilk(0,0, this));
         dodajOrganizm(new Wilk(5,5, this));
