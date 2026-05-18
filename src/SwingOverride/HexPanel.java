@@ -29,9 +29,14 @@ public class HexPanel extends JPanel {
         {
             for (int col = 0; col<cols;col++)
             {
-                int x = (int)(col*hexRadius * Math.sqrt(3));
-                int y = (int)(row * hexRadius*1.5);
-                Polygon hex = makeHex(x,y);
+                double x = (col*hexRadius * Math.sqrt(3)); // razy pierw z 3 aby dopasowac do szerokosci ekranu
+
+                if(row%2 == 1) // rysowanie tak aby miały 6 sasiadow
+                    x += hexRadius * Math.sqrt(3) / 2.0;
+
+                double y = row * hexRadius*1.2;          // razy 1.2 aby dopasowac do wysokosci ekranu
+
+                Polygon hex = makeHex((int)x,(int)y);
 
                 // rysowanie hexa gdy zwierze na polu
                 Organizm o = swiat.organizmNaPolu(row, col);
@@ -45,8 +50,18 @@ public class HexPanel extends JPanel {
                 g2d.setColor(Color.BLACK);
                 g2d.drawPolygon(hex);
 
-                //dodac rysowanie znaku
+                //rysowanie znaku
 
+                if(o==null) continue;
+
+                String text = o.getZnak();
+                g2d.setColor(Color.BLACK);
+                // cenmtorwanie napisu
+                FontMetrics fm = g2d.getFontMetrics();
+                int textW  = fm.stringWidth(text);
+                int textH  = fm.getAscent();
+
+                g2d.drawString(text, (int) (x - (double) textW /2), (int) (y+ (double) textH /2));
             }
         }
 

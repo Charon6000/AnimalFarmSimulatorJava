@@ -114,7 +114,8 @@ public class WinManager{
         frame.pack();
         frame.setVisible(true);
 
-        odswierzPanel();
+        if(tryb == Tryb.Grid)
+            odswierzPanel();
     }
 
     private JMenu getJMenu() {
@@ -149,7 +150,7 @@ public class WinManager{
                 JLabel komorka = new JLabel();
                 Organizm o = swiat.organizmNaPolu(i,j);
 
-                if(o != null)
+                if(o != null && tryb == Tryb.Grid)
                     komorka = o.rysuj();
                 else {
                     komorka.setOpaque(true);
