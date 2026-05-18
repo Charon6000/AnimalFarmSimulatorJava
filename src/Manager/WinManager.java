@@ -3,6 +3,7 @@ import Parent.Organizm;
 import Parent.Tryb;
 import Parent.ZapisaneDane;
 import Rosliny.*;
+import SwingOverride.HexPanel;
 import Zwierzeta.*;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -50,6 +51,7 @@ public class WinManager{
     private void TworzOkno() {
         //Stworzenie okna
         frame = new JFrame("Wirtualny Świat");
+//        frame.setSize(500, 500);                                     potem zrobic  extend bo bez tego najpierw robi potem mysli (uzyc w konstruktorze)
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setLayout(new BorderLayout());
 
@@ -64,13 +66,8 @@ public class WinManager{
         frame.setJMenuBar(menuBar);
 
         // dodanie planszy
-        plansza = new JPanel(new GridLayout(rows,cols));
+        plansza = makePanel(tryb, rows, cols, swiat);
         odswierzPanel();
-//        for (int i = 0; i < rows * cols; i++) {
-//            JPanel tempZw = new JPanel();
-//            tempZw.setBackground(Color.WHITE);
-//            plansza.add(tempZw);
-//        }
         frame.add(plansza, BorderLayout.CENTER);
 
         //panel z przyciskami
@@ -271,5 +268,12 @@ public class WinManager{
         else {
             dodajLog("Nie udało się zapisać pliku");
         }
+    }
+
+    private JPanel makePanel(Tryb tryb,int rows,int cols,Swiat swiat)
+    {
+        if(tryb == Tryb.Grid)
+            return new JPanel(new GridLayout(rows,cols));
+        return new HexPanel(rows, cols, swiat);
     }
 }
