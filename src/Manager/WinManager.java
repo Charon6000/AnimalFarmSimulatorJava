@@ -71,8 +71,6 @@ public class WinManager{
         plansza.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
-                dodajLog("Cos n tak "+e.getX()+" "+e.getY());
-
                 double najmDystans = Double.MAX_VALUE;
                 int row=-1, col =-1;
                 for (int i = 0; i < rows+1;i++)
@@ -94,7 +92,6 @@ public class WinManager{
                     }
                 }
 
-                dodajLog("Cos n tak "+col+" "+row);
                 dodajOrganizmKomboBox(row-1, col-1);
             }
         });

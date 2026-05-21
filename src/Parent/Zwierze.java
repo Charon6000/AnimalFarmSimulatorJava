@@ -35,12 +35,8 @@ public abstract class Zwierze extends Organizm{
             setX(dx);
             setY(dy);
 
-            if(o != null) {
-                if (o.getSila() < getSila())
-                    o.kolizja(this);
-                else
+            if(o != null)
                     this.kolizja(o);
-            }
         }
         zwiekszWiek();
     }

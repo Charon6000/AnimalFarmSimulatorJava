@@ -14,8 +14,7 @@ public class Zolw extends Zwierze {
     }
 
     @Override
-    public void akcja()
-    {
+    public void akcja() {
         Random rand = new Random();
         if(rand.nextInt(4) == 0)
             super.akcja();

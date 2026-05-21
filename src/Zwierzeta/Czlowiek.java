@@ -26,6 +26,9 @@ public class Czlowiek extends Zwierze {
     public void akcja() {
 
         inputSystem();
+        setPoprzedniX(getX());
+        setPoprzedniY(getY());
+
         Organizm o = swiat.organizmNaPolu(getX()+dx, getY()+dy);
 
         if(getX() + dx >=0 && getX() + dx < this.swiat.winManager.getCols() && getY() + dy >=0 && getY() + dy < this.swiat.winManager.getRows()) {
@@ -33,10 +36,9 @@ public class Czlowiek extends Zwierze {
             setY(getY() + dy);
 
             if(o != null)
-                o.kolizja(this);
+                this.kolizja(o);
         }
         niesmiertelnosc--;
-        swiat.dodajLog(""+niesmiertelnosc);
         zwiekszWiek();
 
         if(umiejetnoscAktywna())

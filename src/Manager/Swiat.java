@@ -27,10 +27,6 @@ public class Swiat
         this.noweOrganizmy = new ArrayList<Organizm>();
         winManager = new WinManager(rows, cols, this, tryb);
         this.tura = 1;
-        dodajOrganizm(new Wilk(0,0, this));
-        dodajOrganizm(new Wilk(3,3, this));
-        dodajOrganizm(new Mlecz(3,4, this));
-        dodajOrganizm(new Guarana(3,5, this));
         dodajOrganizm(new Czlowiek(10,10,this));
         wykonajTure();
     }
