@@ -9,11 +9,7 @@ import Zwierzeta.*;
 import com.google.gson.*;
 
 import java.awt.event.KeyEvent;
-import java.io.FileWriter;
-import java.io.IOException;
-import java.util.ArrayList;
-import java.util.Enumeration;
-import java.util.List;
+import java.util.*;
 
 public class Swiat
 {
@@ -22,12 +18,13 @@ public class Swiat
     public transient WinManager winManager;
     private int klikniety, tura;
 
-    public Swiat(int rows, int cols, Tryb tryb) {
-        this.organizmy = new ArrayList<Organizm>();
-        this.noweOrganizmy = new ArrayList<Organizm>();
+    public Swiat(int cols,int rows, Tryb tryb) {
+        this.organizmy = new ArrayList<>();
+        this.noweOrganizmy = new ArrayList<>();
         winManager = new WinManager(rows, cols, this, tryb);
         this.tura = 1;
-        dodajOrganizm(new Czlowiek(10,10,this));
+        dodajOrganizm(new Czlowiek(cols/2,rows/2,this));
+        AutogenerujOrganizmy(10);
         wykonajTure();
     }
 
@@ -48,9 +45,7 @@ public class Swiat
 
     public void rysujSwiat() {
         // Opóźnienie odświeżania dla Swing, w przeciwnym wypadku mam exception error
-        javax.swing.SwingUtilities.invokeLater(() -> {
-            winManager.odswierzPanel();
-        });
+        javax.swing.SwingUtilities.invokeLater(() -> winManager.odswierzPanel());
     }
 
     public Organizm organizmNaPolu(int x, int y) {
@@ -119,7 +114,7 @@ public class Swiat
     }
 
     public List<Organizm> organizmyFromJson(JsonArray organizmy) {
-        List<Organizm> lista = new ArrayList<Organizm>();
+        List<Organizm> lista = new ArrayList<>();
         if(organizmy == null) return lista;
         for(int i = 0; i< organizmy.size(); i++)
         {
@@ -180,5 +175,19 @@ public class Swiat
             lista.add(o);
         }
         return lista;
+    }
+
+    public void AutogenerujOrganizmy(int count)
+    {
+        Random rand = new Random();
+        for (int i = 0; i<count;i++)
+        {
+            List<String> movelist = Arrays.asList(
+                    "Antylopa", "Lis", "Owca", "Wilk", "Zolw", "Barszcz Sosnowskiego","Guarana","Mlecz","Trawa","Wilcze Jagody"
+            );
+            Collections.shuffle(movelist);
+
+            winManager.dodajOrganizmKomboBox(rand.nextInt(winManager.getCols()),rand.nextInt(winManager.getRows()), movelist.get(0));
+        }
     }
 }

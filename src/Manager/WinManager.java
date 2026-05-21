@@ -12,7 +12,6 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
 import java.io.File;
-import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -30,7 +29,7 @@ public class WinManager{
     private JMenuBar menuBar;
     Tryb tryb;
 
-    public WinManager(int rows, int cols, Swiat swiat, Tryb tryb) {
+    public WinManager(int cols,int rows,  Swiat swiat, Tryb tryb) {
         this.rows = rows;
         this.cols = cols;
         this.swiat = swiat;
@@ -92,7 +91,7 @@ public class WinManager{
                     }
                 }
 
-                dodajOrganizmKomboBox(row-1, col-1);
+                dodajOrganizmKomboBox(row-1, col-1, Objects.requireNonNull(animalComboBox.getSelectedItem()).toString());
             }
         });
 
@@ -234,9 +233,9 @@ public class WinManager{
         }
     }
 
-    private void dodajOrganizmKomboBox(int finalI, int finalJ) {
+    public void dodajOrganizmKomboBox(int finalI, int finalJ, String name) {
         Organizm o = null;
-        switch (Objects.requireNonNull(animalComboBox.getSelectedItem()).toString())
+        switch (name)
         {
             case "Antylopa":
                 o = new Antylopa(finalI, finalJ, swiat);
