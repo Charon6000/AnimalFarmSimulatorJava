@@ -1,8 +1,6 @@
 package Parent;
 import Manager.Swiat;
-import Rosliny.BarszczSosnowskiego;
-import Rosliny.Guarana;
-import Rosliny.WilczeJagody;
+import Rosliny.*;
 import Zwierzeta.Antylopa;
 import Zwierzeta.Czlowiek;
 import Zwierzeta.Zolw;
@@ -83,6 +81,8 @@ public abstract class Zwierze extends Organizm{
             inny.setAlive(false);
             swiat.dodajLog(getZnak() + " zabija " + inny.getZnak());
             swiat.dodajLog(inny.getZnak() + " zabija " + getZnak());
+            return;
+        } else if (inny instanceof Trawa || inny instanceof Mlecz) {
             return;
         }
 

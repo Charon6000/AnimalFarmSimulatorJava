@@ -46,7 +46,6 @@ public class HexPanel extends JPanel {
     {
         super.paintComponent(g);
         Graphics g2d = (Graphics2D)g;
-
         for (int row = 0; row < rows; row++)
         {
             for (int col = 0; col<cols;col++)

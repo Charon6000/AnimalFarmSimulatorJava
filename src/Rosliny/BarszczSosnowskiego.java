@@ -35,8 +35,7 @@ public class BarszczSosnowskiego extends Roslina {
         return new BarszczSosnowskiego(getX(), getY(), swiat);
     }
 
-    private void zabijajSasiadow()
-    {
+    private void zabijajSasiadow() {
         // Sprawdzam czy okolicy sa zwierzeta i je usuwam
         for (int dy = -1; dy <=1; dy++) {
             for (int dx = -1; dx <=1; dx++) {

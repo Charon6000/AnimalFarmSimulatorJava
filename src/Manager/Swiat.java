@@ -1,9 +1,6 @@
 package Manager;
 
-import Parent.Organizm;
-import Parent.Tryb;
-import Parent.ZapisaneDane;
-import Parent.Zwierze;
+import Parent.*;
 import Rosliny.*;
 import Zwierzeta.*;
 import com.google.gson.*;
@@ -13,16 +10,15 @@ import java.util.*;
 
 public class Swiat
 {
-    private List<Organizm> organizmy;
-    private List<Organizm> noweOrganizmy;
+    private List<Organizm> organizmy = new ArrayList<>();
+    private List<Organizm> noweOrganizmy = new ArrayList<>();
     public transient WinManager winManager;
-    private int klikniety, tura;
+    private int klikniety, tura=1;
+    private final Tryb tryb;
 
     public Swiat(int cols,int rows, Tryb tryb) {
-        this.organizmy = new ArrayList<>();
-        this.noweOrganizmy = new ArrayList<>();
         winManager = new WinManager(rows, cols, this, tryb);
-        this.tura = 1;
+        this.tryb = tryb;
         dodajOrganizm(new Czlowiek(cols/2,rows/2,this));
         AutogenerujOrganizmy(10);
         wykonajTure();
@@ -49,17 +45,27 @@ public class Swiat
     }
 
     public Organizm organizmNaPolu(int x, int y) {
+        Organizm roslina = null; // roslina jest drugoplanowa jesli jest na tym samym polu co zwierze
         for (Organizm o : organizmy) {
             if (o.getX() == x && o.getY() == y && o.getAlive())
-                return o;
+            {
+                if(o instanceof Zwierze)
+                    return o;
+                else
+                    roslina = o;
+            }
         }
 
         for (Organizm o : noweOrganizmy) {
-            if (o.getX() == x && o.getY() == y && o.getAlive())
-                return o;
+            if (o.getX() == x && o.getY() == y && o.getAlive()) {
+                if(o instanceof Zwierze)
+                    return o;
+                else
+                    roslina = o;
+            }
         }
 
-        return null;
+        return roslina;
     }
 
     public void dodajOrganizm(Organizm o)
@@ -83,6 +89,14 @@ public class Swiat
             if(a.getInicjatywa() != b.getInicjatywa())
                 return Integer.compare(a.getInicjatywa(), b.getInicjatywa());
             return Integer.compare(a.getWiek(), b.getWiek());
+        });
+    }
+
+    private void sortujOrganizmyDoWyswietlania() {
+        organizmy.sort((a,b)->{
+            int wagaA = a instanceof Roslina ? 1:2;
+            int wagaB = b instanceof Zwierze? 1:2;
+            return Integer.compare(wagaA,wagaB);
         });
     }
 
@@ -177,8 +191,7 @@ public class Swiat
         return lista;
     }
 
-    public void AutogenerujOrganizmy(int count)
-    {
+    public void AutogenerujOrganizmy(int count) {
         Random rand = new Random();
         for (int i = 0; i<count;i++)
         {
@@ -189,5 +202,9 @@ public class Swiat
 
             winManager.dodajOrganizmKomboBox(rand.nextInt(winManager.getCols()),rand.nextInt(winManager.getRows()), movelist.get(0));
         }
+    }
+
+    public Tryb getTryb() {
+        return tryb;
     }
 }
