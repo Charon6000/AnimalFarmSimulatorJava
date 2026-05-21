@@ -10,11 +10,11 @@ import java.util.Arrays;
 import java.util.List;
 
 public class HexPanel extends JPanel {
-    private int rows, cols, hexMargin = 3, hexRadius = 20, panelMargin = 30;
-    private Color defaultColor = Color.WHITE;
+    private final int rows, cols, hexMargin = 3, hexRadius = 20, panelMargin = 30;
+    private final Color defaultColor = Color.WHITE;
     Swiat swiat;
-    private List<double[]> pktySzescianu;
-    private List<double[]> pktyKwadratu;
+    private final List<double[]> pktySzescianu;
+    private final List<double[]> pktyKwadratu;
     Tryb tryb;
 
     public HexPanel(int rows, int cols, Swiat swiat, Tryb tryb)

@@ -14,11 +14,9 @@ public abstract class Swiat
     private List<Organizm> noweOrganizmy = new ArrayList<>();
     public transient WinManager winManager;
     private int klikniety, tura=1;
-    private final Tryb tryb;
 
     public Swiat(int cols,int rows, Tryb tryb) {
         winManager = new WinManager(rows, cols, this, tryb);
-        this.tryb = tryb;
         dodajOrganizm(new Czlowiek(cols/2,rows/2,this));
         AutogenerujOrganizmy(10);
         wykonajTure();
@@ -68,8 +66,7 @@ public abstract class Swiat
         return roslina;
     }
 
-    public void dodajOrganizm(Organizm o)
-    {
+    public void dodajOrganizm(Organizm o) {
         noweOrganizmy.add(o);
     }
 
@@ -92,16 +89,7 @@ public abstract class Swiat
         });
     }
 
-    private void sortujOrganizmyDoWyswietlania() {
-        organizmy.sort((a,b)->{
-            int wagaA = a instanceof Roslina ? 1:2;
-            int wagaB = b instanceof Zwierze? 1:2;
-            return Integer.compare(wagaA,wagaB);
-        });
-    }
-
-    public void setKlikniety(KeyEvent key)
-    {
+    public void setKlikniety(KeyEvent key) {
         this.klikniety = key.getKeyCode();
     }
 
@@ -202,9 +190,5 @@ public abstract class Swiat
 
             winManager.dodajOrganizmKomboBox(rand.nextInt(winManager.getCols()),rand.nextInt(winManager.getRows()), movelist.get(0));
         }
-    }
-
-    public Tryb getTryb() {
-        return tryb;
     }
 }

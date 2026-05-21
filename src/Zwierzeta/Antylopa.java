@@ -2,7 +2,6 @@ package Zwierzeta;
 
 import Manager.Swiat;
 import Parent.Organizm;
-import Parent.Roslina;
 import Parent.Zwierze;
 import Rosliny.Mlecz;
 import Rosliny.Trawa;
@@ -25,7 +24,7 @@ public class Antylopa extends Zwierze {
         akcja(2);
     }
 
-    public void Ucieczka(Organizm inny)
+    public void Ucieczka()
     {
         // Lista losowych ruchów
         List<int[]> movelist = Arrays.asList(

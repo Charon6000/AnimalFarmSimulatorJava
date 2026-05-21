@@ -60,14 +60,14 @@ public abstract class Zwierze extends Organizm{
         } else if (inny instanceof Czlowiek) {
             if(((Czlowiek) inny).umiejetnoscAktywna() && getSila() > inny.getSila())
             {
-                ((Czlowiek) inny).Ucieczka(this);
+                ((Czlowiek) inny).Ucieczka();
                 swiat.dodajLog("C Ucieczka " + getZnak());
                 return;
             }
         } else if (inny instanceof Antylopa) {
             if(((Antylopa) inny).czyUcieka())
             {
-                ((Antylopa) inny).Ucieczka(this);
+                ((Antylopa) inny).Ucieczka();
                 swiat.dodajLog("A ucieczka przed" + getZnak());
                 return;
             }
@@ -116,14 +116,6 @@ public abstract class Zwierze extends Organizm{
             swiat.dodajOrganizm(klon);
         }
         WrocNaPoprzedniaPozycje();
-    }
-
-    public int getPoprzedniX() {
-        return poprzedniX;
-    }
-
-    public int getPoprzedniY() {
-        return poprzedniY;
     }
 
     public void setPoprzedniX(int poprzedniX) {

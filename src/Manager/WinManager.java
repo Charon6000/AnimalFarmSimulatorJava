@@ -19,15 +19,12 @@ import java.util.Objects;
 
 public class WinManager{
     private JFrame frame;
-    private JPanel buttonPanel, logPanel;
     private HexPanel plansza;
     private JTextArea logArea;
-    private JScrollPane scrollArea;
     private int rows, cols;
-    private Swiat swiat;
-    private JComboBox animalComboBox;
-    private JMenuBar menuBar;
-    Tryb tryb;
+    private final Swiat swiat;
+    private JComboBox<String> animalComboBox;
+    private final Tryb tryb;
 
     public WinManager(int cols,int rows,  Swiat swiat, Tryb tryb) {
         this.rows = rows;
@@ -59,7 +56,7 @@ public class WinManager{
         frame.add(authorLabel, BorderLayout.NORTH);
 
         //Menu
-        menuBar = new JMenuBar();
+        JMenuBar menuBar = new JMenuBar();
         JMenu menuPlik = getJMenu();
         menuBar.add(menuPlik);
         frame.setJMenuBar(menuBar);
@@ -98,7 +95,7 @@ public class WinManager{
         frame.add(plansza, BorderLayout.CENTER);
 
         //panel z przyciskami
-        buttonPanel = new JPanel(new GridLayout(3,2));
+        JPanel buttonPanel = new JPanel(new GridLayout(3, 2));
         JButton nextTurnButton = new JButton("Nastepna tura");
 
         animalComboBox = new JComboBox<>();
@@ -125,10 +122,10 @@ public class WinManager{
 
 
         //panel ze zdarzeniami
-        logPanel = new JPanel(new BorderLayout());
+        JPanel logPanel = new JPanel(new BorderLayout());
         logArea = new JTextArea(20,20);
         logArea.setEditable(false);
-        scrollArea = new JScrollPane(logArea);
+        JScrollPane scrollArea = new JScrollPane(logArea);
         logPanel.add(new JLabel("           Dziennik zdarzeń"), BorderLayout.NORTH);
         logPanel.add(scrollArea, BorderLayout.CENTER);
         frame.add(logPanel, BorderLayout.EAST);
@@ -146,20 +143,10 @@ public class WinManager{
         JMenu menuPlik = new JMenu("Plik");
 
         JMenuItem mWczytaj = new JMenuItem("Wczytaj");
-        mWczytaj.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                Wczytaj();
-            }
-        });
+        mWczytaj.addActionListener(e -> Wczytaj());
 
         JMenuItem mZapisz = new JMenuItem("Zapisz");
-        mZapisz.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                Zapisz();
-            }
-        });
+        mZapisz.addActionListener(e -> Zapisz());
 
         menuPlik.add(mWczytaj);
         menuPlik.add(mZapisz);
@@ -199,7 +186,6 @@ public class WinManager{
         JFileChooser fc = new JFileChooser();
         if(fc.showOpenDialog(null) == JFileChooser.APPROVE_OPTION)
         {
-            Gson gson = new Gson();
             File plik = fc.getSelectedFile();
             dodajLog("Wczytano plik " + plik.getAbsolutePath());
 

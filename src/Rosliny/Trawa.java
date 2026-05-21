@@ -1,7 +1,6 @@
 package Rosliny;
 
 import Manager.Swiat;
-import Parent.Organizm;
 import Parent.Roslina;
 
 import java.awt.*;

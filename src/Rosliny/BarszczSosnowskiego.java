@@ -6,9 +6,6 @@ import Parent.Roslina;
 import Parent.Zwierze;
 
 import java.awt.*;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
 
 public class BarszczSosnowskiego extends Roslina {
     public BarszczSosnowskiego(int x, int y, Swiat swiat)

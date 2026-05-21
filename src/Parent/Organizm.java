@@ -1,10 +1,7 @@
 package Parent;
 import Manager.Swiat;
 
-import javax.swing.*;
 import java.awt.*;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
 
 public abstract class Organizm
 {
@@ -13,7 +10,7 @@ public abstract class Organizm
     private int x, y;
     protected transient Swiat swiat;
     private transient Color color;
-    private String znak;
+    private final String znak;
     private boolean isAlive;
 
     protected Organizm(int sila, int inicjatywa, String znak,int x, int y, Color color, Swiat swiat) {
@@ -31,13 +28,6 @@ public abstract class Organizm
     public abstract void akcja();
 
     public abstract void kolizja(Organizm inny);
-
-    public JLabel rysuj() {
-        JLabel komorka = new JLabel(znak, SwingConstants.CENTER);
-        komorka.setOpaque(true);
-        komorka.setBackground(color);
-        return komorka;
-    }
 
     public int getSila() {
         return sila;
@@ -93,10 +83,6 @@ public abstract class Organizm
 
     public void zwiekszWiek() {
         wiek++;
-    }
-
-    public void zmniejszWiek() {
-        wiek--;
     }
 
     public void zwiekszSile(int s) {

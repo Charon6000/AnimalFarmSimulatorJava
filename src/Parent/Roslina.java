@@ -2,7 +2,6 @@ package Parent;
 
 import Manager.Swiat;
 
-import javax.swing.*;
 import java.awt.*;
 import java.util.Arrays;
 import java.util.Collections;
@@ -11,7 +10,7 @@ import java.util.Random;
 
 public abstract class Roslina extends Organizm{
 
-    private  transient int szansaRozprzestrzenienia = 10; // Szansa w procentach
+    private final transient int szansaRozprzestrzenienia = 10; // Szansa w procentach
 
     public Roslina(int sila, String znak, int x, int y, Color color, Swiat swiat) {
         super(sila, 0, znak, x, y, color, swiat);
@@ -39,10 +38,6 @@ public abstract class Roslina extends Organizm{
     public int getSzansaRozprzestrzenienia()
     {
         return szansaRozprzestrzenienia;
-    }
-
-    public void setSzansaRozprzestrzenienia(int szansaRozprzestrzenienia) {
-        this.szansaRozprzestrzenienia = szansaRozprzestrzenienia;
     }
 
     @Override
