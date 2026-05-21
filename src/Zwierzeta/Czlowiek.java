@@ -2,6 +2,7 @@ package Zwierzeta;
 
 import Manager.Swiat;
 import Parent.Organizm;
+import Parent.Tryb;
 import Parent.Zwierze;
 import Rosliny.Mlecz;
 import Rosliny.Trawa;
@@ -98,10 +99,13 @@ public class Czlowiek extends Zwierze {
     public void Ucieczka() {
         // Lista losowych ruchów
         List<int[]> movelist = Arrays.asList(
-                new int[]{1,1},   new int[]{1,0},   new int[]{1,-1},
-                new int[]{-1,1},  new int[]{-1,0},  new int[]{-1,-1},
-                new int[]{0,1},   new int[]{0,-1}
+                new int[]{1,0}, new int[]{-1,1},  new int[]{-1,0},  new int[]{-1,-1}, new int[]{0,1},   new int[]{0,-1}
         );
+        if(swiat.getTryb() == Tryb.Grid) // dla hexa 6scio sasiedztwo
+        {
+            movelist.add(new int[]{1,1});
+            movelist.add(new int[]{1,-1});
+        }
         Collections.shuffle(movelist);
 
         // Sprawdzam czy po ruchu nie wyjdzie za ekran
