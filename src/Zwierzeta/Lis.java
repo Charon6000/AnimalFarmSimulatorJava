@@ -18,8 +18,7 @@ public class Lis extends Zwierze {
     }
 
     @Override
-    public void akcja()
-    {
+    public void akcja() {
         // Lista losowych ruchów
         List<int[]> movelist = Arrays.asList(
                 new int[]{1,1},   new int[]{1,0},  new int[]{1,-1},
@@ -28,7 +27,7 @@ public class Lis extends Zwierze {
         );
         Collections.shuffle(movelist);
 
-        // Sprawdzam czy po ruchu będzie kolizja, jeśli nie to się rusza
+        // Sprawdzam czy po ruchu będzie kolizja z silniejszym, jeśli nie to się rusza
         for (int[] mv : movelist)
         {
             if(getX() + mv[0] < 0 || getX() + mv[0] > this.swiat.winManager.getCols())

@@ -11,6 +11,7 @@ import java.util.List;
 
 public class HexPanel extends JPanel {
     private final int rows, cols, hexMargin = 3, hexRadius = 20, panelMargin = 30;
+    private final double yscale = 1.5, xscale = Math.sqrt(3);
     private final Color defaultColor = Color.WHITE;
     Swiat swiat;
     private final List<double[]> pktySzescianu;
@@ -35,14 +36,14 @@ public class HexPanel extends JPanel {
         );
 
         //ustawiam rozmiar planszy w tym okna
-        int szerokosc = (int) (cols * hexRadius * Math.sqrt(3)) + 50;
-        int wysokosc = (int) (rows * hexRadius * 1.5) + 50;
+        int szerokosc = (int) (cols * hexRadius * xscale) + 50;
+        int wysokosc = (int) (rows * hexRadius * yscale) + 50;
 
         this.setPreferredSize(new Dimension(szerokosc, wysokosc));
     }
 
     @Override
-    protected void paintComponent(Graphics g)
+    protected void paintComponent(Graphics g) // kolorowanie odpowiednio do napodkanego organizmu
     {
         super.paintComponent(g);
         Graphics g2d = (Graphics2D)g;
@@ -50,12 +51,12 @@ public class HexPanel extends JPanel {
         {
             for (int col = 0; col<cols;col++)
             {
-                double x = (col*hexRadius * Math.sqrt(3)); // razy pierw z 3 aby dopasowac do szerokosci ekranu
+                double x = (col*hexRadius * xscale); // razy pierw z 3 aby dopasowac do szerokosci ekranu
 
                 if(row%2 == 1 && tryb== Tryb.Hexal) // rysowanie tak aby miały 6 sasiadow
-                    x += hexRadius * Math.sqrt(3) / 2.0;
+                    x += hexRadius * xscale / 2.0;
 
-                double y = row * hexRadius*1.5;          // razy 1.5 aby dopasowac do wysokosci ekranu
+                double y = row * hexRadius*yscale;          // razy yscale aby dopasowac do wysokosci ekranu
                 x += panelMargin;
                 y += panelMargin;
                 Polygon hex = makeHex((int)x  ,(int)y);
@@ -73,12 +74,11 @@ public class HexPanel extends JPanel {
                 g2d.drawPolygon(hex);
 
                 //rysowanie znaku
-
                 if(o==null) continue;
 
                 String text = o.getZnak();
                 g2d.setColor(Color.BLACK);
-                // cenmtorwanie napisu
+                // centrowanie napisu
                 FontMetrics fm = g2d.getFontMetrics();
                 int textW  = fm.stringWidth(text);
                 int textH  = fm.getAscent();
@@ -89,12 +89,8 @@ public class HexPanel extends JPanel {
 
     }
 
-    private Polygon makeHex(int x, int y)
-    {
+    private Polygon makeHex(int x, int y) {
         Polygon pol =  new Polygon();
-
-        int r = hexRadius;
-
         List<double[]> pkty = (tryb == Tryb.Hexal) ? pktySzescianu : pktyKwadratu;
 
         for (double[] doubles : pkty) {
@@ -113,6 +109,14 @@ public class HexPanel extends JPanel {
     public int getHexRadius()
     {
         return hexRadius;
+    }
+
+    public double getYScale(){
+        return yscale;
+    }
+
+    public double getXScale(){
+        return xscale;
     }
 
 }

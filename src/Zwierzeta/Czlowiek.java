@@ -9,6 +9,7 @@ import Rosliny.Trawa;
 
 import java.awt.*;
 import java.awt.event.KeyEvent;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
@@ -22,7 +23,7 @@ public class Czlowiek extends Zwierze {
         dx = dy = 0;
         niesmiertelnosc = -1;
         superColor = Color.WHITE;
-        normalColor = Color.PINK;
+        normalColor = Color.YELLOW;
     }
 
     @Override
@@ -86,7 +87,7 @@ public class Czlowiek extends Zwierze {
     }
 
     public boolean umiejetnoscAktywna() {
-        return niesmiertelnosc>=0;
+        return niesmiertelnosc>0;
     }
 
     public void WlaczUmiejetnosc() {
@@ -98,9 +99,9 @@ public class Czlowiek extends Zwierze {
 
     public void Ucieczka() {
         // Lista losowych ruchów
-        List<int[]> movelist = Arrays.asList(
+        List<int[]> movelist = new ArrayList<>(Arrays.asList(
                 new int[]{1,0}, new int[]{-1,1},  new int[]{-1,0},  new int[]{-1,-1}, new int[]{0,1},   new int[]{0,-1}
-        );
+        ));
         if(swiat.getTryb() == Tryb.Grid) // dla hexa 6scio sasiedztwo
         {
             movelist.add(new int[]{1,1});

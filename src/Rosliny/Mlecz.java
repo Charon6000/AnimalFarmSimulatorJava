@@ -18,8 +18,7 @@ public class Mlecz extends Roslina {
     }
 
     @Override
-    public void akcja()
-    {
+    public void akcja() {
         Random rand = new Random();
         for (int i =0; i<3;i++) {
             if (rand.nextInt(100) < getSzansaRozprzestrzenienia()) {

@@ -38,7 +38,7 @@ public class BarszczSosnowskiego extends Roslina {
         for (int dy = -1; dy <=1; dy++) {
             for (int dx = -1; dx <=1; dx++) {
 
-                //pomijanie kolizji dla hexalow ze wzgledu na 6scio sosiedztwo
+                //pomijanie kolizji dla hexalow ze wzgledu na 6scio sasiedztwo
                 if(dx == 1 && dy!= 0 && swiat.getTryb()== Tryb.Hexal) continue;
 
                 Organizm o = swiat.organizmNaPolu(getX() + dx, getY() + dy);

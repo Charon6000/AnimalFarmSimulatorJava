@@ -8,9 +8,7 @@ import Rosliny.Mlecz;
 import Rosliny.Trawa;
 
 import java.awt.*;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.Random;
+import java.util.*;
 import java.util.List;
 
 public class Antylopa extends Zwierze {
@@ -27,9 +25,9 @@ public class Antylopa extends Zwierze {
 
     public void Ucieczka() {
         // Lista losowych ruchów
-        List<int[]> movelist = Arrays.asList(
+        List<int[]> movelist = new ArrayList<>(Arrays.asList(
                 new int[]{1,0}, new int[]{-1,1},  new int[]{-1,0},  new int[]{-1,-1}, new int[]{0,1},   new int[]{0,-1}
-        );
+        ));
 
         if(swiat.getTryb() == Tryb.Grid) // dla hexa 6scio sasiedztwo
         {

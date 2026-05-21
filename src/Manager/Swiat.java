@@ -4,7 +4,6 @@ import Parent.*;
 import Rosliny.*;
 import Zwierzeta.*;
 import com.google.gson.*;
-
 import java.awt.event.KeyEvent;
 import java.util.*;
 
@@ -14,7 +13,7 @@ public abstract class Swiat
     private List<Organizm> noweOrganizmy = new ArrayList<>();
     public transient WinManager winManager;
     private int klikniety, tura=1;
-    private Tryb tryb;
+    private final Tryb tryb;
 
     public Swiat(int cols,int rows, Tryb tryb) {
         winManager = new WinManager(rows, cols, this, tryb);
@@ -26,6 +25,7 @@ public abstract class Swiat
 
     public void wykonajTure() {
         sortujOrganizmy();
+
         for (Organizm o : organizmy) {
             if(o.getAlive()) o.akcja();
         }
@@ -44,6 +44,7 @@ public abstract class Swiat
         javax.swing.SwingUtilities.invokeLater(() -> winManager.odswierzPanel());
     }
 
+    // Zwraca pierwszy w kolejnosci organizm zajmujacy dane pole
     public Organizm organizmNaPolu(int x, int y) {
         Organizm roslina = null; // roslina jest drugoplanowa jesli jest na tym samym polu co zwierze
         for (Organizm o : organizmy) {
@@ -68,6 +69,7 @@ public abstract class Swiat
         return roslina;
     }
 
+    //dodaje organizm do listy nowych organizmow
     public void dodajOrganizm(Organizm o) {
         noweOrganizmy.add(o);
     }
@@ -83,6 +85,7 @@ public abstract class Swiat
         }
     }
 
+    //Sortuje organizmy wedlug pierwszenstwa do akcji
     private void sortujOrganizmy() {
         organizmy.sort((a,b)->{
             if(a.getInicjatywa() != b.getInicjatywa())
@@ -105,6 +108,7 @@ public abstract class Swiat
         return new ZapisaneDane(organizmy, tura, klikniety, winManager.getRows(), winManager.getCols());
     }
 
+    // Wczytuje Dane z jasona i nadpisuje nimi Swiat
     public void setDane(String dane) {
         JsonObject json = JsonParser.parseString(dane).getAsJsonObject();
         this.tura = json.get("tura").getAsInt();
@@ -117,6 +121,7 @@ public abstract class Swiat
         rysujSwiat();
     }
 
+    // Tworzy liste organizmow za pomoca jsona
     public List<Organizm> organizmyFromJson(JsonArray organizmy) {
         List<Organizm> lista = new ArrayList<>();
         if(organizmy == null) return lista;

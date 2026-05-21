@@ -7,7 +7,6 @@ import SwingOverride.HexPanel;
 import Zwierzeta.*;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
@@ -19,11 +18,11 @@ import java.util.Objects;
 
 public class WinManager{
     private JFrame frame;
-    private HexPanel plansza;
     private JTextArea logArea;
+    private JComboBox<String> animalComboBox;
+    private HexPanel plansza;
     private int rows, cols;
     private final Swiat swiat;
-    private JComboBox<String> animalComboBox;
     private final Tryb tryb;
 
     public WinManager(int cols,int rows,  Swiat swiat, Tryb tryb) {
@@ -33,7 +32,7 @@ public class WinManager{
         this.tryb = tryb;
         TworzOkno();
 
-        //Ustawienie inputu
+        //Nasluchiwanie inputu
         frame.addKeyListener(new KeyAdapter() {
             @Override
             public void keyPressed(KeyEvent e) {
@@ -62,8 +61,26 @@ public class WinManager{
         frame.setJMenuBar(menuBar);
 
         // dodanie planszy
-        plansza = new HexPanel(rows, cols, swiat, tryb);
+        frame.add(makePlansza(), BorderLayout.CENTER);
 
+        //panel z przyciskami
+        frame.add(makeButtonPanel(), BorderLayout.SOUTH);
+
+        //panel ze zdarzeniami
+        frame.add(makeLogPanel(), BorderLayout.EAST);
+
+        // pozwalaja na reakcje na przyciski
+        frame.setFocusable(true);
+        frame.requestFocusInWindow();
+        frame.requestFocus();
+
+        frame.pack();
+        frame.setVisible(true);
+    }
+
+    private HexPanel makePlansza() {
+        this.plansza = new HexPanel(rows, cols, swiat, tryb);
+        // Obsluga klikniecia myszka w plansze, sprawdza ktore pole jest najblizej klikniecia i dodaje tam wybrany organizm
         plansza.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
@@ -73,10 +90,10 @@ public class WinManager{
                 {
                     for(int j = 0; j < cols+1; j++)
                     {
-                        double x = j * plansza.getHexRadius() * Math.sqrt(3);
+                        double x = j * plansza.getHexRadius() * plansza.getXScale();
                         if(x % 2 == 1 && tryb == Tryb.Hexal)
-                            x += plansza.getPanelMargin() * Math.sqrt(3)/2;
-                        double y = i * plansza.getHexRadius() * 1.5;
+                            x += plansza.getPanelMargin() * plansza.getXScale()/2;
+                        double y = i * plansza.getHexRadius() * plansza.getYScale();
 
                         double dystans = Math.sqrt(Math.pow(e.getX() - x, 2) + Math.pow(e.getY() - y,2));
                         if(dystans < najmDystans)
@@ -91,14 +108,25 @@ public class WinManager{
                 dodajOrganizmKomboBox(row-1, col-1, Objects.requireNonNull(animalComboBox.getSelectedItem()).toString());
             }
         });
+        return plansza;
+    }
 
-        frame.add(plansza, BorderLayout.CENTER);
-
-        //panel z przyciskami
+    private JPanel makeButtonPanel() {
         JPanel buttonPanel = new JPanel(new GridLayout(3, 2));
         JButton nextTurnButton = new JButton("Nastepna tura");
 
-        animalComboBox = new JComboBox<>();
+        nextTurnButton.addActionListener(e -> {
+            swiat.wykonajTure();
+            frame.requestFocus();
+        });
+
+        buttonPanel.add(nextTurnButton);
+        buttonPanel.add(makeComboBox());
+        return buttonPanel;
+    }
+
+    private JComboBox<String> makeComboBox() {
+        this.animalComboBox = new JComboBox<>();
         animalComboBox.addItem("Antylopa");
         animalComboBox.addItem("Wilk");
         animalComboBox.addItem("Owca");
@@ -109,34 +137,17 @@ public class WinManager{
         animalComboBox.addItem("Mlecz");
         animalComboBox.addItem("Trawa");
         animalComboBox.addItem("Wilcze Jagody");
+        return animalComboBox;
+    }
 
-        nextTurnButton.addActionListener(e -> {
-            swiat.wykonajTure();
-            frame.requestFocus();
-        });
-
-        buttonPanel.add(nextTurnButton);
-        buttonPanel.add(animalComboBox);
-
-        frame.add(buttonPanel, BorderLayout.SOUTH);
-
-
-        //panel ze zdarzeniami
+    private JPanel makeLogPanel() {
         JPanel logPanel = new JPanel(new BorderLayout());
         logArea = new JTextArea(20,20);
         logArea.setEditable(false);
         JScrollPane scrollArea = new JScrollPane(logArea);
         logPanel.add(new JLabel("           Dziennik zdarzeń"), BorderLayout.NORTH);
         logPanel.add(scrollArea, BorderLayout.CENTER);
-        frame.add(logPanel, BorderLayout.EAST);
-
-        // pozwalaja na reakcje na przyciski
-        frame.setFocusable(true);
-        frame.requestFocusInWindow();
-        frame.requestFocus();
-
-        frame.pack();
-        frame.setVisible(true);
+        return logPanel;
     }
 
     private JMenu getJMenu() {
@@ -181,6 +192,7 @@ public class WinManager{
         logArea.setCaretPosition(logArea.getDocument().getLength());
     }
 
+    // Wczytuje ustawienia swiata z pliku
     private void Wczytaj() {
         dodajLog("Wczytujemy");
         JFileChooser fc = new JFileChooser();
@@ -200,6 +212,7 @@ public class WinManager{
         }
     }
 
+    // Zapisuje ustawienia swiata do pliku json
     private void Zapisz() {
         JFileChooser fc = new JFileChooser();
         Gson gson = new GsonBuilder().setPrettyPrinting().create();
@@ -219,6 +232,7 @@ public class WinManager{
         }
     }
 
+    // dodaje wskazany organizm we wskazane miejsce
     public void dodajOrganizmKomboBox(int finalI, int finalJ, String name) {
         Organizm o = null;
         switch (name)

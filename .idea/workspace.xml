@@ -4,8 +4,10 @@
     <list default="true" id="373d5c44-d894-49da-a9f5-13feb669baa9" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Manager/Swiat.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Manager/Swiat.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Parent/Zwierze.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Parent/Zwierze.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Manager/WinManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Manager/WinManager.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Rosliny/BarszczSosnowskiego.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Rosliny/BarszczSosnowskiego.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Rosliny/Mlecz.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Rosliny/Mlecz.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/SwingOverride/HexPanel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/SwingOverride/HexPanel.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Zwierzeta/Antylopa.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Zwierzeta/Antylopa.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Zwierzeta/Czlowiek.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Zwierzeta/Czlowiek.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Zwierzeta/Lis.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Zwierzeta/Lis.java" afterDir="false" />
