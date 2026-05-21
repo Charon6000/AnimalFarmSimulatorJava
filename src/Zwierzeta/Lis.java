@@ -37,7 +37,7 @@ public class Lis extends Zwierze {
                 continue;
 
             Organizm o = swiat.organizmNaPolu(getX() + mv[0], getY() + mv[1]);
-            if(o == null || o instanceof Trawa || o instanceof Mlecz)
+            if(o == null || o instanceof Trawa || o instanceof Mlecz || o.getSila() < getSila())
             {
                 setX(getX() + mv[0]);
                 setY(getY() + mv[1]);

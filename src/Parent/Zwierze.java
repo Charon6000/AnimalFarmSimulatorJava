@@ -58,7 +58,7 @@ public abstract class Zwierze extends Organizm{
                 return;
             }
         } else if (inny instanceof Czlowiek) {
-            if(((Czlowiek) inny).umiejetnoscAktywna() && getSila() > inny.getSila())
+            if(((Czlowiek) inny).umiejetnoscAktywna() && getSila() < inny.getSila())
             {
                 ((Czlowiek) inny).Ucieczka();
                 swiat.dodajLog("C Ucieczka " + getZnak());

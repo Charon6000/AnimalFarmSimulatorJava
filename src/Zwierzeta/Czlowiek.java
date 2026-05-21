@@ -37,8 +37,12 @@ public class Czlowiek extends Zwierze {
             setX(getX() + dx);
             setY(getY() + dy);
 
-            if(o != null)
-                this.kolizja(o);
+            if(o != null) {
+                if(o.getSila()<getSila() || !umiejetnoscAktywna())
+                    this.kolizja(o);
+                else
+                    Ucieczka();
+            }
         }
         niesmiertelnosc--;
         zwiekszWiek();
@@ -100,13 +104,13 @@ public class Czlowiek extends Zwierze {
         );
         Collections.shuffle(movelist);
 
-        // Sprawdzam czy po ruchu będzie kolizja, jeśli nie to się rusza
+        // Sprawdzam czy po ruchu nie wyjdzie za ekran
         for (int[] mv : movelist)
         {
             if(getX() + mv[0] < 0 || getX() + mv[0] > this.swiat.winManager.getCols())
                 continue;
             if(getY() + mv[1] <0 || getY() + mv[1] > this.swiat.winManager.getRows())
-                continue;
+                return;
 
             Organizm o = swiat.organizmNaPolu(getX() + mv[0], getY() + mv[1]);
             if(o == null || o instanceof Trawa || o instanceof Mlecz)

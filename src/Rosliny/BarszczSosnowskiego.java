@@ -3,6 +3,7 @@ package Rosliny;
 import Manager.Swiat;
 import Parent.Organizm;
 import Parent.Roslina;
+import Parent.Tryb;
 import Parent.Zwierze;
 
 import java.awt.*;
@@ -36,6 +37,10 @@ public class BarszczSosnowskiego extends Roslina {
         // Sprawdzam czy okolicy sa zwierzeta i je usuwam
         for (int dy = -1; dy <=1; dy++) {
             for (int dx = -1; dx <=1; dx++) {
+
+                //pomijanie kolizji dla hexalow ze wzgledu na 6scio sosiedztwo
+                if(dx == 1 && dy!= 0 && swiat.getTryb()== Tryb.Hexal) continue;
+
                 Organizm o = swiat.organizmNaPolu(getX() + dx, getY() + dy);
                 if (o instanceof Zwierze)
                     o.setAlive(false);

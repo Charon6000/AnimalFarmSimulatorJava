@@ -14,10 +14,12 @@ public abstract class Swiat
     private List<Organizm> noweOrganizmy = new ArrayList<>();
     public transient WinManager winManager;
     private int klikniety, tura=1;
+    private Tryb tryb;
 
     public Swiat(int cols,int rows, Tryb tryb) {
         winManager = new WinManager(rows, cols, this, tryb);
         dodajOrganizm(new Czlowiek(cols/2,rows/2,this));
+        this.tryb = tryb;
         AutogenerujOrganizmy(10);
         wykonajTure();
     }
@@ -190,5 +192,10 @@ public abstract class Swiat
 
             winManager.dodajOrganizmKomboBox(rand.nextInt(winManager.getCols()),rand.nextInt(winManager.getRows()), movelist.get(0));
         }
+    }
+
+    public Tryb getTryb()
+    {
+        return tryb;
     }
 }
