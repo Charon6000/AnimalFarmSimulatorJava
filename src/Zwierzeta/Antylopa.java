@@ -2,7 +2,10 @@ package Zwierzeta;
 
 import Manager.Swiat;
 import Parent.Organizm;
+import Parent.Roslina;
 import Parent.Zwierze;
+import Rosliny.Mlecz;
+import Rosliny.Trawa;
 
 import java.awt.*;
 import java.util.Arrays;
@@ -43,7 +46,7 @@ public class Antylopa extends Zwierze {
                 continue;
 
             Organizm o = swiat.organizmNaPolu(getX() + mv[0], getY() + mv[1]);
-            if(o == null)
+            if(o == null || o instanceof Trawa || o instanceof Mlecz)
             {
                 setX(getX() + mv[0]);
                 setY(getY() + mv[1]);

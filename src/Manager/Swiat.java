@@ -8,7 +8,7 @@ import com.google.gson.*;
 import java.awt.event.KeyEvent;
 import java.util.*;
 
-public class Swiat
+public abstract class Swiat
 {
     private List<Organizm> organizmy = new ArrayList<>();
     private List<Organizm> noweOrganizmy = new ArrayList<>();
