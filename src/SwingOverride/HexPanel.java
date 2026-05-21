@@ -2,6 +2,7 @@ package SwingOverride;
 
 import Manager.Swiat;
 import Parent.Organizm;
+import Parent.Tryb;
 
 import javax.swing.*;
 import java.awt.*;
@@ -9,14 +10,35 @@ import java.util.Arrays;
 import java.util.List;
 
 public class HexPanel extends JPanel {
-    private int rows, cols, hexMargin = 3, hexRadius = 20;
+    private int rows, cols, hexMargin = 3, hexRadius = 20, panelMargin = 30;
     private Color defaultColor = Color.WHITE;
     Swiat swiat;
-    public HexPanel(int rows, int cols, Swiat swiat)
+    private List<double[]> pktySzescianu;
+    private List<double[]> pktyKwadratu;
+    Tryb tryb;
+
+    public HexPanel(int rows, int cols, Swiat swiat, Tryb tryb)
     {
         this.rows = rows;
         this.cols = cols;
         this.swiat = swiat;
+        this.tryb = tryb;
+
+        this.pktyKwadratu = Arrays.asList(
+                new double[]{1,1}, new double[]{1,-1},
+                new double[]{-1,-1}, new double[]{-1,1}
+        );
+
+        this.pktySzescianu = Arrays.asList(
+                new double[]{0,1}, new double[]{1,0.5}, new double[]{1,-0.5},
+                new double[]{0,-1}, new double[]{-1,-0.5},new double[]{-1,0.5}
+        );
+
+        //ustawiam rozmiar planszy w tym okna
+        int szerokosc = (int) (cols * hexRadius * Math.sqrt(3)) + 50;
+        int wysokosc = (int) (rows * hexRadius * 1.5) + 50;
+
+        this.setPreferredSize(new Dimension(szerokosc, wysokosc));
     }
 
     @Override
@@ -31,12 +53,13 @@ public class HexPanel extends JPanel {
             {
                 double x = (col*hexRadius * Math.sqrt(3)); // razy pierw z 3 aby dopasowac do szerokosci ekranu
 
-                if(row%2 == 1) // rysowanie tak aby miały 6 sasiadow
+                if(row%2 == 1 && tryb== Tryb.Hexal) // rysowanie tak aby miały 6 sasiadow
                     x += hexRadius * Math.sqrt(3) / 2.0;
 
-                double y = row * hexRadius*1.2;          // razy 1.2 aby dopasowac do wysokosci ekranu
-
-                Polygon hex = makeHex((int)x,(int)y);
+                double y = row * hexRadius*1.5;          // razy 1.5 aby dopasowac do wysokosci ekranu
+                x += panelMargin;
+                y += panelMargin;
+                Polygon hex = makeHex((int)x  ,(int)y);
 
                 // rysowanie hexa gdy zwierze na polu
                 Organizm o = swiat.organizmNaPolu(row, col);
@@ -72,17 +95,25 @@ public class HexPanel extends JPanel {
         Polygon pol =  new Polygon();
 
         int r = hexRadius;
-        List<double[]> pkty = Arrays.asList(
-                new double[]{0,1}, new double[]{1,0.5}, new double[]{1,-0.5},
-                new double[]{0,-1}, new double[]{-1,-0.5},new double[]{-1,0.5}
-        );
-        for (int i = 0 ; i<6; i++)
-        {
-            int dx = (int)(x + (hexRadius-hexMargin) * pkty.get(i)[0]);
-            int dy = (int)(y + (hexRadius-hexMargin) * pkty.get(i)[1]);
-            pol.addPoint(dx,dy);
+
+        List<double[]> pkty = (tryb == Tryb.Hexal) ? pktySzescianu : pktyKwadratu;
+
+        for (double[] doubles : pkty) {
+            int dx = (int) (x + (hexRadius - hexMargin) * doubles[0]);
+            int dy = (int) (y + (hexRadius - hexMargin) * doubles[1]);
+            pol.addPoint(dx, dy);
         }
         return pol;
+    }
+
+    public int getPanelMargin()
+    {
+        return panelMargin;
+    }
+
+    public int getHexRadius()
+    {
+        return hexRadius;
     }
 
 }

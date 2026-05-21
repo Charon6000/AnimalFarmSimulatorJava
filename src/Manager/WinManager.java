@@ -20,7 +20,8 @@ import java.util.Objects;
 
 public class WinManager{
     private JFrame frame;
-    private JPanel plansza, buttonPanel, logPanel;
+    private JPanel buttonPanel, logPanel;
+    private HexPanel plansza;
     private JTextArea logArea;
     private JScrollPane scrollArea;
     private int rows, cols;
@@ -51,7 +52,6 @@ public class WinManager{
     private void TworzOkno() {
         //Stworzenie okna
         frame = new JFrame("Wirtualny Świat");
-//        frame.setSize(500, 500);                                     potem zrobic  extend bo bez tego najpierw robi potem mysli (uzyc w konstruktorze)
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setLayout(new BorderLayout());
 
@@ -66,8 +66,39 @@ public class WinManager{
         frame.setJMenuBar(menuBar);
 
         // dodanie planszy
-        plansza = makePanel(tryb, rows, cols, swiat);
-        odswierzPanel();
+        plansza = new HexPanel(rows, cols, swiat, tryb);
+
+        plansza.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                dodajLog("Cos n tak "+e.getX()+" "+e.getY());
+
+                double najmDystans = Double.MAX_VALUE;
+                int row=-1, col =-1;
+                for (int i = 0; i < rows+1;i++)
+                {
+                    for(int j = 0; j < cols+1; j++)
+                    {
+                        double x = j * plansza.getHexRadius() * Math.sqrt(3);
+                        if(x % 2 == 1 && tryb == Tryb.Hexal)
+                            x += plansza.getPanelMargin() * Math.sqrt(3)/2;
+                        double y = i * plansza.getHexRadius() * 1.5;
+
+                        double dystans = Math.sqrt(Math.pow(e.getX() - x, 2) + Math.pow(e.getY() - y,2));
+                        if(dystans < najmDystans)
+                        {
+                            najmDystans = dystans;
+                            row = i;
+                            col = j;
+                        }
+                    }
+                }
+
+                dodajLog("Cos n tak "+col+" "+row);
+                dodajOrganizmKomboBox(row-1, col-1);
+            }
+        });
+
         frame.add(plansza, BorderLayout.CENTER);
 
         //panel z przyciskami
@@ -113,9 +144,6 @@ public class WinManager{
 
         frame.pack();
         frame.setVisible(true);
-
-        if(tryb == Tryb.Grid)
-            odswierzPanel();
     }
 
     private JMenu getJMenu() {
@@ -143,68 +171,6 @@ public class WinManager{
     }
 
     public void odswierzPanel() {
-        plansza.removeAll();
-        for (int i = 0; i < rows; i++) {
-            for(int j = 0; j < cols; j++)
-            {
-                JLabel komorka = new JLabel();
-                Organizm o = swiat.organizmNaPolu(i,j);
-
-                if(o != null && tryb == Tryb.Grid)
-                    komorka = o.rysuj();
-                else {
-                    komorka.setOpaque(true);
-                    komorka.setBackground(Color.WHITE);
-                }
-
-                int finalI = i;
-                int finalJ = j;
-                komorka.addMouseListener(new MouseAdapter() {
-                    @Override
-                    public void mouseClicked(MouseEvent e) {
-                        Organizm o = null;
-                        switch (Objects.requireNonNull(animalComboBox.getSelectedItem()).toString())
-                        {
-                            case "Antylopa":
-                                o = new Antylopa(finalI, finalJ, swiat);
-                                break;
-                            case "Lis":
-                                o = new Lis(finalI, finalJ, swiat);
-                                break;
-                            case "Owca":
-                                o = new Owca(finalI, finalJ, swiat);
-                                break;
-                            case "Zolw":
-                                o = new Zolw(finalI, finalJ, swiat);
-                                break;
-                            case "Wilk":
-                                o = new Wilk(finalI, finalJ, swiat);
-                                break;
-                            case "Barszcz Sosnowskiego":
-                                o = new BarszczSosnowskiego(finalI, finalJ, swiat);
-                                break;
-                            case "Guarana":
-                                o = new Guarana(finalI, finalJ, swiat);
-                                break;
-                            case "Mlecz":
-                                o = new Mlecz(finalI, finalJ, swiat);
-                                break;
-                            case "Trawa":
-                                o = new Trawa(finalI, finalJ, swiat);
-                                break;
-                            case "Wilcze Jagody":
-                                o = new WilczeJagody(finalI, finalJ, swiat);
-                                break;
-                        }
-                        swiat.dodajOrganizm(o);
-                        swiat.rysujSwiat();
-                        frame.requestFocus();
-                    }
-                });
-
-                plansza.add(komorka);
-            }
-        }
         plansza.revalidate();
         plansza.repaint();
     }
@@ -271,10 +237,43 @@ public class WinManager{
         }
     }
 
-    private JPanel makePanel(Tryb tryb,int rows,int cols,Swiat swiat)
-    {
-        if(tryb == Tryb.Grid)
-            return new JPanel(new GridLayout(rows,cols));
-        return new HexPanel(rows, cols, swiat);
+    private void dodajOrganizmKomboBox(int finalI, int finalJ) {
+        Organizm o = null;
+        switch (Objects.requireNonNull(animalComboBox.getSelectedItem()).toString())
+        {
+            case "Antylopa":
+                o = new Antylopa(finalI, finalJ, swiat);
+                break;
+            case "Lis":
+                o = new Lis(finalI, finalJ, swiat);
+                break;
+            case "Owca":
+                o = new Owca(finalI, finalJ, swiat);
+                break;
+            case "Zolw":
+                o = new Zolw(finalI, finalJ, swiat);
+                break;
+            case "Wilk":
+                o = new Wilk(finalI, finalJ, swiat);
+                break;
+            case "Barszcz Sosnowskiego":
+                o = new BarszczSosnowskiego(finalI, finalJ, swiat);
+                break;
+            case "Guarana":
+                o = new Guarana(finalI, finalJ, swiat);
+                break;
+            case "Mlecz":
+                o = new Mlecz(finalI, finalJ, swiat);
+                break;
+            case "Trawa":
+                o = new Trawa(finalI, finalJ, swiat);
+                break;
+            case "Wilcze Jagody":
+                o = new WilczeJagody(finalI, finalJ, swiat);
+                break;
+        }
+        swiat.dodajOrganizm(o);
+        swiat.rysujSwiat();
+        frame.requestFocus();
     }
 }
