@@ -132,6 +132,7 @@ public class WinManager{
         animalComboBox.addItem("Owca");
         animalComboBox.addItem("Wilk");
         animalComboBox.addItem("Zolw");
+        animalComboBox.addItem("Lis");
         animalComboBox.addItem("Barszcz Sosnowskiego");
         animalComboBox.addItem("Guarana");
         animalComboBox.addItem("Mlecz");
