@@ -36,6 +36,7 @@ public class Czlowiek extends Zwierze {
                 o.kolizja(this);
         }
         niesmiertelnosc--;
+        swiat.dodajLog(""+niesmiertelnosc);
         zwiekszWiek();
 
         if(umiejetnoscAktywna())
@@ -80,7 +81,7 @@ public class Czlowiek extends Zwierze {
     }
 
     public void WlaczUmiejetnosc() {
-        if(niesmiertelnosc < 0) {
+        if(niesmiertelnosc <= -5) {
             niesmiertelnosc = 5;
             swiat.dodajLog("C wlacza umiejetnosc");
         }
